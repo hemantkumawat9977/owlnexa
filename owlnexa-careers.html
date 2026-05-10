@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers — Owlnexa</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--bg1:#070707;--bg2:#0c0c0c;--bg3:#111;--bg4:#161616;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--border3:rgba(255,255,255,0.04);
+  --text:#fff;--t2:rgba(255,255,255,0.58);--t3:rgba(255,255,255,0.3);
+  --blue:#2563EB;--blue2:#3B82F6;--blue3:#60a5fa;
+  --glow:rgba(37,99,235,0.25);--dim:rgba(37,99,235,0.1);--line:rgba(59,130,246,0.3);
+  --green:#10b981;--red:#ef4444;--amber:#f59e0b;--violet:#8b5cf6;
+  --r:12px;--r2:18px;--r3:24px;
+  --sans:'Manrope',sans-serif;--disp:'Sora',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden}
+body::-webkit-scrollbar{width:3px}body::-webkit-scrollbar-thumb{background:var(--blue)}
+
+/* CURSOR */
+.cd,.cr{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%)}
+.cd{width:7px;height:7px;background:var(--blue2);transition:transform .15s}
+.cr{width:28px;height:28px;border:1.5px solid rgba(59,130,246,.4);transition:all .18s}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(0,0,0,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nl{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nl svg{width:30px;height:30px}
+.nn{font-family:var(--disp);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:#fff}
+.nn em{color:var(--blue3);font-style:normal}
+.nav-right{display:flex;gap:10px;align-items:center}
+.nb{font-size:.8rem;font-weight:600;color:var(--t2);padding:7px 14px;border-radius:8px;text-decoration:none;border:1px solid var(--border);transition:all .2s}
+.nb:hover{color:#fff;border-color:var(--border2);background:rgba(255,255,255,.05)}
+.nb-fill{font-size:.8rem;font-weight:600;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;background:var(--blue);transition:all .2s}
+.nb-fill:hover{background:var(--blue2);box-shadow:0 4px 18px var(--glow)}
+
+/* HERO */
+.hero{padding:140px 56px 80px;position:relative;overflow:hidden;text-align:center;border-bottom:1px solid var(--border)}
+.h-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(37,99,235,.13) 0%,transparent 65%);pointer-events:none}
+.h-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.025) 1px,transparent 1px);background-size:56px 56px;pointer-events:none;mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black,transparent)}
+.hero-in{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.h-ey{display:inline-flex;align-items:center;gap:7px;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue3);margin-bottom:18px;background:var(--dim);border:1px solid var(--line);padding:5px 14px;border-radius:100px}
+.h-dot{width:6px;height:6px;background:var(--blue3);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.h-title{font-family:var(--disp);font-size:clamp(2.4rem,5vw,4rem);font-weight:800;letter-spacing:-.045em;line-height:1.08;margin-bottom:18px}
+.h-title span{background:linear-gradient(110deg,var(--blue2),var(--blue3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.h-sub{font-size:.97rem;color:var(--t2);line-height:1.78;max-width:540px;margin:0 auto 36px}
+.h-stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.hs{text-align:center}
+.hs-n{font-family:var(--disp);font-size:1.5rem;font-weight:800;letter-spacing:-.04em;color:#fff}
+.hs-l{font-size:.7rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+/* PERKS */
+.perks{padding:72px 56px;background:var(--bg1);border-bottom:1px solid var(--border)}
+.perks-in{max-width:1200px;margin:0 auto}
+.sec-ey{display:flex;align-items:center;gap:7px;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue3);margin-bottom:12px}
+.sec-bar{width:18px;height:1.5px;background:var(--blue3)}
+.sec-h{font-family:var(--disp);font-size:1.7rem;font-weight:800;letter-spacing:-.04em;margin-bottom:44px}
+.perks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border3);border:1px solid var(--border3);border-radius:var(--r2);overflow:hidden}
+.perk{background:var(--bg1);padding:28px 24px;transition:background .3s}
+.perk:hover{background:var(--bg2)}
+.perk-icon{font-size:1.5rem;margin-bottom:12px}
+.perk-title{font-family:var(--disp);font-size:.9rem;font-weight:700;letter-spacing:-.02em;margin-bottom:7px}
+.perk-desc{font-size:.76rem;color:var(--t2);line-height:1.65}
+
+/* JOBS SECTION */
+.jobs-sec{padding:80px 56px;background:var(--bg)}
+.jobs-in{max-width:1200px;margin:0 auto}
+.jobs-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;flex-wrap:wrap;gap:20px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap}
+.f-btn{font-family:var(--sans);font-size:.76rem;font-weight:600;color:var(--t3);background:var(--bg2);border:1.5px solid var(--border);padding:7px 14px;border-radius:8px;cursor:pointer;transition:all .25s;-webkit-user-select:none;user-select:none}
+.f-btn:hover{color:var(--t2);border-color:var(--border2)}
+.f-btn.active{color:var(--blue3);border-color:var(--blue2);background:var(--dim)}
+.jobs-list{display:flex;flex-direction:column;gap:12px}
+.job-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r2);padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:all .3s;cursor:default}
+.job-card:hover{border-color:rgba(255,255,255,.13);background:var(--bg3);transform:translateX(4px)}
+.jc-left{display:flex;align-items:center;gap:18px;flex:1;min-width:0}
+.jc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+.jc-ic-blue{background:var(--dim);border:1px solid var(--line)}
+.jc-ic-violet{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3)}
+.jc-ic-green{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25)}
+.jc-ic-amber{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25)}
+.jc-info{}
+.jc-title{font-family:var(--disp);font-size:1rem;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.jc-meta{display:flex;gap:10px;flex-wrap:wrap}
+.jm{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;color:var(--t3);font-weight:500}
+.jm-dot{width:3px;height:3px;background:var(--t3);border-radius:50%}
+.jc-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.j-tag{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+.jt-new{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:var(--green)}
+.jt-hot{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#f87171}
+.jt-remote{background:var(--dim);border:1px solid var(--line);color:var(--blue3)}
+.apply-btn{font-family:var(--sans);font-size:.8rem;font-weight:600;color:#fff;background:var(--blue);border:none;padding:9px 18px;border-radius:8px;cursor:pointer;transition:all .25s;white-space:nowrap}
+.apply-btn:hover{background:var(--blue2);box-shadow:0 4px 16px var(--glow)}
+.no-jobs{text-align:center;padding:60px;color:var(--t3);font-size:.9rem}
+
+/* MODAL OVERLAY */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:400;display:flex;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+
+/* APPLICATION MODAL */
+.app-modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r3);width:100%;max-width:700px;position:relative;transform:translateY(20px);transition:transform .35s var(--ease);overflow:hidden}
+.modal-overlay.open .app-modal{transform:translateY(0)}
+.modal-head{padding:28px 32px 24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:20px;background:var(--bg3)}
+.mh-left{}
+.mh-tag{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue3);margin-bottom:8px}
+.mh-title{font-family:var(--disp);font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+.mh-meta{font-size:.78rem;color:var(--t3)}
+.modal-close{width:34px;height:34px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0;font-size:1rem;color:var(--t2);border:none;font-family:var(--sans)}
+.modal-close:hover{background:rgba(255,255,255,.09);color:#fff}
+.modal-body{padding:28px 32px}
+
+/* FORM PROGRESS IN MODAL */
+.m-progress{display:flex;gap:0;margin-bottom:28px}
+.mp-step{flex:1;text-align:center;position:relative}
+.mp-step::after{content:'';position:absolute;top:14px;left:50%;right:-50%;height:1.5px;background:var(--border);z-index:0}
+.mp-step:last-child::after{display:none}
+.mp-step.done::after{background:var(--green)}
+.mp-step.active::after{background:linear-gradient(90deg,var(--blue),transparent)}
+.mp-dot{width:28px;height:28px;border-radius:50%;background:var(--bg);border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.63rem;font-weight:700;color:var(--t3);margin:0 auto 6px;position:relative;z-index:1;transition:all .3s}
+.mp-step.active .mp-dot{border-color:var(--blue2);background:var(--blue);color:#fff;box-shadow:0 0 14px var(--glow)}
+.mp-step.done .mp-dot{border-color:var(--green);background:rgba(16,185,129,.12);color:var(--green)}
+.mp-step.done .mp-dot-n{display:none}
+.mp-step.done .mp-dot::after{content:'✓';font-size:.65rem}
+.mp-label{font-size:.65rem;color:var(--t3);font-weight:500;transition:color .3s}
+.mp-step.active .mp-label{color:var(--blue3)}
+.mp-step.done .mp-label{color:var(--green)}
+
+/* FORM INSIDE MODAL */
+.m-panel{display:none;animation:fadeUp .35s var(--ease)}
+.m-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.mp-title{font-family:var(--disp);font-size:1rem;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.mp-sub{font-size:.8rem;color:var(--t2);margin-bottom:22px;line-height:1.6}
+.field{margin-bottom:16px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{display:block;font-size:.73rem;font-weight:600;color:var(--t2);margin-bottom:6px}
+label em{color:rgba(255,255,255,.25);font-style:normal;font-weight:400;margin-left:3px}
+.req{color:var(--red);margin-left:1px}
+.inp,.sel,.ta{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:11px 13px;font-family:var(--sans);font-size:.84rem;color:#fff;outline:none;transition:all .25s;-webkit-appearance:none;appearance:none}
+.inp::placeholder,.ta::placeholder{color:var(--t3)}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--blue2);background:var(--bg4);box-shadow:0 0 0 3px rgba(37,99,235,.11)}
+.inp.err,.ta.err{border-color:var(--red)!important}
+.sel{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+.sel option{background:var(--bg3);color:#fff}
+.ta{resize:vertical;min-height:90px;line-height:1.6}
+.char-count{font-size:.67rem;color:var(--t3);text-align:right;margin-top:3px}
+
+/* FILE UPLOAD */
+.file-drop{border:1.5px dashed var(--border2);border-radius:var(--r);padding:22px;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;background:var(--bg3)}
+.file-drop:hover,.file-drop.drag{border-color:var(--blue2);background:var(--dim)}
+.file-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.fd-icon{font-size:1.4rem;margin-bottom:6px}
+.fd-title{font-size:.8rem;font-weight:600;margin-bottom:3px}
+.fd-sub{font-size:.7rem;color:var(--t3)}
+.fd-file{font-size:.75rem;color:var(--blue3);font-weight:600;margin-top:6px;display:none}
+
+/* SKILLS TAGS */
+.skills-input-wrap{position:relative}
+.skills-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:0}
+.skill-tag{display:inline-flex;align-items:center;gap:5px;background:var(--dim);border:1px solid var(--line);color:var(--blue3);font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:6px}
+.skill-tag button{background:none;border:none;color:var(--blue3);cursor:pointer;font-size:.75rem;line-height:1;padding:0;transition:color .2s}
+.skill-tag button:hover{color:#fff}
+.skills-hint{font-size:.68rem;color:var(--t3);margin-top:4px}
+
+/* EXPERIENCE RADIO */
+.exp-opts{display:flex;gap:8px;flex-wrap:wrap}
+.exp-opt{font-size:.76rem;font-weight:600;color:var(--t3);background:var(--bg3);border:1.5px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer;transition:all .25s;-webkit-user-select:none;user-select:none}
+.exp-opt:hover{border-color:var(--border2);color:var(--t2)}
+.exp-opt.sel{border-color:var(--blue2);background:var(--dim);color:var(--blue3)}
+
+/* CHECKBOX */
+.check-wrap{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-top:4px}
+.check-wrap input[type=checkbox]{display:none}
+.check-box{width:18px;height:18px;background:var(--bg3);border:1.5px solid var(--border2);border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.check-wrap input:checked~.check-box{background:var(--blue);border-color:var(--blue)}
+.check-wrap input:checked~.check-box::after{content:'✓';font-size:.65rem;color:#fff;font-weight:700}
+.check-text{font-size:.78rem;color:var(--t2);line-height:1.5}
+.check-text a{color:var(--blue3);text-decoration:none}
+
+/* MODAL NAV */
+.modal-nav{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.btn-back{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--t2);background:none;border:1.5px solid var(--border);padding:9px 16px;border-radius:8px;cursor:pointer;transition:all .25s}
+.btn-back:hover{color:#fff;border-color:var(--border2);background:rgba(255,255,255,.04)}
+.btn-next,.btn-sub{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:.83rem;font-weight:600;color:#fff;background:var(--blue);border:none;padding:10px 22px;border-radius:8px;cursor:pointer;transition:all .25s}
+.btn-next:hover,.btn-sub:hover{background:var(--blue2);box-shadow:0 4px 20px var(--glow);transform:translateY(-1px)}
+.btn-next svg,.btn-sub svg{transition:transform .2s}
+.btn-next:hover svg,.btn-sub:hover svg{transform:translateX(3px)}
+
+/* SUCCESS IN MODAL */
+.m-success{display:none;text-align:center;padding:40px 20px;animation:fadeUp .5s var(--ease)}
+.m-success.show{display:block}
+.ms-check{width:64px;height:64px;background:rgba(16,185,129,.1);border:1.5px solid rgba(16,185,129,.28);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;animation:popIn .5s .1s var(--ease) both}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.ms-check svg{width:24px;height:24px;stroke:var(--green);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ms-t{font-family:var(--disp);font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.ms-s{font-size:.84rem;color:var(--t2);line-height:1.75;margin-bottom:24px;max-width:360px;margin-left:auto;margin-right:auto}
+.ms-ref{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;display:inline-block;font-family:var(--disp);font-size:.88rem;font-weight:700;color:var(--blue3);margin-bottom:20px}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.sr.d1{transition-delay:.08s}.sr.d2{transition-delay:.16s}.sr.d3{transition-delay:.24s}
+.sr.on{opacity:1;transform:none}
+
+/* RESP */
+@media(max-width:900px){.perks-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  nav{padding:0 20px}.hero,.jobs-sec,.perks{padding-left:24px;padding-right:24px}
+  .modal-head,.modal-body{padding-left:20px;padding-right:20px}
+  .job-card{flex-direction:column;align-items:flex-start}.jc-right{width:100%;justify-content:space-between}
+  .perks-grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="cd" id="cd"></div>
+<div class="cr" id="cr"></div>
+
+<nav>
+  <a href="owlnexa-premium.html" class="nl">
+    <svg viewBox="0 0 66 66" fill="none"><circle cx="33" cy="33" r="31" fill="#0a0a0a" stroke="rgba(59,130,246,0.25)" stroke-width="1"/><ellipse cx="24" cy="31" rx="10" ry="11" fill="white"/><ellipse cx="42" cy="31" rx="8" ry="9" fill="white"/><circle cx="24" cy="32" r="5" fill="#0a0a0a"/><circle cx="42" cy="32" r="4" fill="#0a0a0a"/><circle cx="25.5" cy="30.5" r="1.6" fill="white"/><circle cx="43" cy="30.5" r="1.3" fill="white"/></svg>
+    <span class="nn">Owl<em>nexa</em></span>
+  </a>
+  <div class="nav-right">
+    <a href="owlnexa-premium.html" class="nb">← Home</a>
+    <a href="owlnexa-book-call.html" class="nb-fill">Book a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="h-bg"></div><div class="h-grid"></div>
+  <div class="hero-in">
+    <div class="h-ey"><div class="h-dot"></div>We're Hiring</div>
+    <h1 class="h-title">Build the Future<br>with <span>Owlnexa</span></h1>
+    <p class="h-sub">We're a team of engineers, designers, and thinkers building world-class digital products. If you're obsessed with quality and love solving hard problems — you belong here.</p>
+    <div class="h-stats">
+      <div class="hs"><div class="hs-n">40+</div><div class="hs-l">Team Members</div></div>
+      <div class="hs"><div class="hs-n">100%</div><div class="hs-l">Remote-Friendly</div></div>
+      <div class="hs"><div class="hs-n">4.9★</div><div class="hs-l">Glassdoor Rating</div></div>
+      <div class="hs"><div class="hs-n">12</div><div class="hs-l">Open Positions</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERKS -->
+<section class="perks">
+  <div class="perks-in">
+    <div class="sec-ey sr"><span class="sec-bar"></span>Why Join Us</div>
+    <h2 class="sec-h sr">Benefits & Perks</h2>
+    <div class="perks-grid">
+      <div class="perk sr d1"><div class="perk-icon">🌍</div><div class="perk-title">Remote-First</div><div class="perk-desc">Work from anywhere in the world. We trust our people, not their location.</div></div>
+      <div class="perk sr d2"><div class="perk-icon">💰</div><div class="perk-title">Competitive Pay</div><div class="perk-desc">Top-of-market salaries + performance bonuses. We share our success.</div></div>
+      <div class="perk sr d3"><div class="perk-icon">📈</div><div class="perk-title">Fast Growth</div><div class="perk-desc">Rapid advancement based on merit. Zero bureaucracy. Flat hierarchy.</div></div>
+      <div class="perk sr d1"><div class="perk-icon">🎓</div><div class="perk-title">Learning Budget</div><div class="perk-desc">$1,500/yr for courses, books, conferences, and anything that helps you grow.</div></div>
+      <div class="perk sr d2"><div class="perk-icon">🏥</div><div class="perk-title">Health Coverage</div><div class="perk-desc">Full medical, dental, and vision coverage for you and your family.</div></div>
+      <div class="perk sr d3"><div class="perk-icon">🖥️</div><div class="perk-title">Premium Setup</div><div class="perk-desc">MacBook Pro, 4K monitor, mechanical keyboard — everything you need to do great work.</div></div>
+      <div class="perk sr d1"><div class="perk-icon">🏖️</div><div class="perk-title">Unlimited PTO</div><div class="perk-desc">Take time when you need it. Recharge fully. We measure output, not hours.</div></div>
+      <div class="perk sr d2"><div class="perk-icon">🤝</div><div class="perk-title">Equity Options</div><div class="perk-desc">Stock options for senior roles. Be an owner, not just an employee.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section class="jobs-sec">
+  <div class="jobs-in">
+    <div class="jobs-header sr">
+      <div>
+        <div class="sec-ey"><span class="sec-bar"></span>Open Positions</div>
+        <h2 class="sec-h" style="margin-bottom:0">Find Your Role</h2>
+      </div>
+      <div class="filter-bar">
+        <button class="f-btn active" data-filter="all">All Roles</button>
+        <button class="f-btn" data-filter="Engineering">Engineering</button>
+        <button class="f-btn" data-filter="Design">Design</button>
+        <button class="f-btn" data-filter="AI">AI / ML</button>
+        <button class="f-btn" data-filter="Product">Product</button>
+        <button class="f-btn" data-filter="Marketing">Marketing</button>
+      </div>
+    </div>
+
+    <div class="jobs-list" id="jobsList">
+      <!-- Jobs rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATION MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="app-modal" id="appModal">
+
+    <!-- Modal Header -->
+    <div class="modal-head">
+      <div class="mh-left">
+        <div class="mh-tag" id="mTag">Engineering</div>
+        <div class="mh-title" id="mTitle">Job Title</div>
+        <div class="mh-meta" id="mMeta">Remote · Full-time</div>
+      </div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body" id="modalBody">
+
+      <!-- Progress Bar -->
+      <div class="m-progress">
+        <div class="mp-step active" id="mp1">
+          <div class="mp-dot"><span class="mp-dot-n">1</span></div>
+          <div class="mp-label">Personal</div>
+        </div>
+        <div class="mp-step" id="mp2">
+          <div class="mp-dot"><span class="mp-dot-n">2</span></div>
+          <div class="mp-label">Experience</div>
+        </div>
+        <div class="mp-step" id="mp3">
+          <div class="mp-dot"><span class="mp-dot-n">3</span></div>
+          <div class="mp-label">Application</div>
+        </div>
+      </div>
+
+      <!-- Panel 1: Personal Info -->
+      <div class="m-panel active" id="mp-1">
+        <div class="mp-title">Personal Information</div>
+        <p class="mp-sub">Tell us who you are. This is the first step to joining Owlnexa.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label>First Name<span class="req">*</span></label>
+            <input type="text" class="inp" id="a-fname" placeholder="Aryan">
+          </div>
+          <div class="field">
+            <label>Last Name<span class="req">*</span></label>
+            <input type="text" class="inp" id="a-lname" placeholder="Rathore">
+          </div>
+        </div>
+        <div class="field">
+          <label>Email Address<span class="req">*</span></label>
+          <input type="email" class="inp" id="a-email" placeholder="aryan@gmail.com">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Phone Number <em>(optional)</em></label>
+            <input type="tel" class="inp" id="a-phone" placeholder="+91 98765 43210">
+          </div>
+          <div class="field">
+            <label>Location<span class="req">*</span></label>
+            <input type="text" class="inp" id="a-location" placeholder="Mumbai, India">
+          </div>
+        </div>
+        <div class="field">
+          <label>LinkedIn Profile <em>(optional)</em></label>
+          <input type="url" class="inp" id="a-linkedin" placeholder="https://linkedin.com/in/aryanrathore">
+        </div>
+        <div class="field">
+          <label>Portfolio / GitHub <em>(optional)</em></label>
+          <input type="url" class="inp" id="a-portfolio" placeholder="https://github.com/aryan or yoursite.com">
+        </div>
+
+        <div class="modal-nav">
+          <div></div>
+          <button class="btn-next" id="mn-next1">Continue <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Panel 2: Experience -->
+      <div class="m-panel" id="mp-2">
+        <div class="mp-title">Experience & Skills</div>
+        <p class="mp-sub">Help us understand your background and what you bring to the table.</p>
+
+        <div class="field">
+          <label>Years of Experience<span class="req">*</span></label>
+          <div class="exp-opts" id="expOpts">
+            <div class="exp-opt" data-val="0-1">0–1 yrs</div>
+            <div class="exp-opt" data-val="1-3">1–3 yrs</div>
+            <div class="exp-opt" data-val="3-5">3–5 yrs</div>
+            <div class="exp-opt" data-val="5-8">5–8 yrs</div>
+            <div class="exp-opt" data-val="8+">8+ yrs</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Current Role / Title</label>
+          <input type="text" class="inp" id="a-current" placeholder="Senior Frontend Engineer at XYZ Corp">
+        </div>
+
+        <div class="field">
+          <label>Key Skills<span class="req">*</span></label>
+          <input type="text" class="inp" id="skillInput" placeholder="Type a skill and press Enter (e.g. React)">
+          <div class="skills-hint">Press Enter to add each skill</div>
+          <div class="skills-tags" id="skillTags"></div>
+        </div>
+
+        <div class="field">
+          <label>Expected Salary Range</label>
+          <select class="sel" id="a-salary">
+            <option value="" disabled selected>Select a range</option>
+            <option>Below ₹8 LPA</option>
+            <option>₹8–15 LPA</option>
+            <option>₹15–25 LPA</option>
+            <option>₹25–40 LPA</option>
+            <option>₹40+ LPA</option>
+            <option>Open to Discussion</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Availability to Join</label>
+          <select class="sel" id="a-availability">
+            <option value="" disabled selected>When can you start?</option>
+            <option>Immediately</option>
+            <option>2 Weeks Notice</option>
+            <option>1 Month Notice</option>
+            <option>2 Months Notice</option>
+            <option>3+ Months Notice</option>
+          </select>
+        </div>
+
+        <div class="modal-nav">
+          <button class="btn-back" id="mn-back2">← Back</button>
+          <button class="btn-next" id="mn-next2">Continue <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Panel 3: Cover Letter + Resume -->
+      <div class="m-panel" id="mp-3">
+        <div class="mp-title">Your Application</div>
+        <p class="mp-sub">This is your chance to stand out. Tell us why Owlnexa is the right next step for you.</p>
+
+        <div class="field">
+          <label>Why do you want to join Owlnexa?<span class="req">*</span></label>
+          <textarea class="ta" id="a-why" placeholder="What excites you about Owlnexa's mission? What will you bring to the team? Be specific and genuine..." style="min-height:120px"></textarea>
+          <div class="char-count"><span id="whyCount">0</span> / 600 characters</div>
+        </div>
+
+        <div class="field">
+          <label>Tell us about a project you're proud of <em>(optional)</em></label>
+          <textarea class="ta" id="a-project" placeholder="Describe a project you built or contributed to. What problem did it solve? What was your role? What did you learn?"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Upload Resume / CV<span class="req">*</span></label>
+          <div class="file-drop" id="resumeDrop">
+            <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+            <div class="fd-icon">📄</div>
+            <div class="fd-title">Drop your resume here or click to browse</div>
+            <div class="fd-sub">PDF, DOC, DOCX — max 5MB</div>
+            <div class="fd-file" id="resumeName"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check-wrap">
+            <input type="checkbox" id="a-consent">
+            <div class="check-box"></div>
+            <span class="check-text">I agree to the <a href="#">Privacy Policy</a> and consent to Owlnexa storing my data for hiring purposes.<span class="req">*</span></span>
+          </label>
+        </div>
+
+        <div class="modal-nav">
+          <button class="btn-back" id="mn-back3">← Back</button>
+          <button class="btn-sub" id="mn-submit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Submit Application
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /modal-body -->
+
+    <!-- Success -->
+    <div class="m-success" id="mSuccess">
+      <div class="ms-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="ms-t">Application Submitted! 🦉</div>
+      <p class="ms-s">Amazing! We've received your application for <strong id="msRole"></strong>. Our team reviews every application personally — expect to hear from us within 5–7 business days.</p>
+      <div class="ms-ref" id="msRef">REF: OWL-2025-XXXX</div>
+      <br>
+      <button class="btn-next" onclick="closeModal()" style="display:inline-flex;margin:0 auto">Close Window</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── Cursor
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+
+// ── Jobs Data
+const jobs = [
+  {id:1,title:'Senior Frontend Engineer',dept:'Engineering',type:'Full-time',location:'Remote',tag:'hot',exp:'3–5 yrs',icon:'💻',iconClass:'jc-ic-blue',desc:'Build pixel-perfect UIs with React & Next.js for our client projects and internal products.'},
+  {id:2,title:'Full Stack Developer',dept:'Engineering',type:'Full-time',location:'Remote / Hybrid',tag:'new',exp:'2–4 yrs',icon:'⚡',iconClass:'jc-ic-blue',desc:'Work across the stack — Node.js, PostgreSQL, React — shipping features end-to-end.'},
+  {id:3,title:'React Native Developer',dept:'Engineering',type:'Full-time',location:'Remote',tag:'new',exp:'2–4 yrs',icon:'📱',iconClass:'jc-ic-blue',desc:'Build cross-platform mobile apps that delight users and perform flawlessly.'},
+  {id:4,title:'AI / ML Engineer',dept:'AI',type:'Full-time',location:'Remote',tag:'hot',exp:'3–6 yrs',icon:'🤖',iconClass:'jc-ic-violet',desc:'Build and deploy LLM-powered features, fine-tune models, and design AI workflows for clients.'},
+  {id:5,title:'LLM Integration Specialist',dept:'AI',type:'Contract',location:'Remote',tag:'new',exp:'1–3 yrs',icon:'🧠',iconClass:'jc-ic-violet',desc:'Integrate OpenAI, Claude, and custom models into client products. Prompt engineering expertise a must.'},
+  {id:6,title:'Product Designer (UI/UX)',dept:'Design',type:'Full-time',location:'Remote',tag:'new',exp:'2–5 yrs',icon:'🎨',iconClass:'jc-ic-amber',desc:'Design world-class interfaces in Figma. Create design systems and user flows that convert.'},
+  {id:7,title:'Motion Designer',dept:'Design',type:'Contract',location:'Remote',tag:'',exp:'1–3 yrs',icon:'✨',iconClass:'jc-ic-amber',desc:'Bring our digital products to life with stunning animations, micro-interactions, and motion graphics.'},
+  {id:8,title:'Product Manager',dept:'Product',type:'Full-time',location:'Remote / Hybrid',tag:'',exp:'3–6 yrs',icon:'📋',iconClass:'jc-ic-green',desc:'Own the roadmap for key products. Work with engineers and designers to ship features clients love.'},
+  {id:9,title:'Technical Project Manager',dept:'Product',type:'Full-time',location:'Remote',tag:'new',exp:'2–5 yrs',icon:'🗂️',iconClass:'jc-ic-green',desc:'Drive delivery across engineering teams. Keep projects on schedule, on budget, and on point.'},
+  {id:10,title:'Growth Marketing Manager',dept:'Marketing',type:'Full-time',location:'Remote',tag:'',exp:'2–4 yrs',icon:'📊',iconClass:'jc-ic-amber',desc:'Lead our content strategy, SEO, and paid acquisition to bring in high-quality leads for Owlnexa.'},
+  {id:11,title:'Business Development Executive',dept:'Marketing',type:'Full-time',location:'India / Remote',tag:'hot',exp:'1–3 yrs',icon:'🤝',iconClass:'jc-ic-amber',desc:'Identify and close new client opportunities. Own the entire sales pipeline from lead to deal.'},
+  {id:12,title:'DevOps Engineer',dept:'Engineering',type:'Full-time',location:'Remote',tag:'',exp:'3–5 yrs',icon:'☁️',iconClass:'jc-ic-blue',desc:'Build and maintain our AWS/GCP infrastructure, CI/CD pipelines, and Kubernetes clusters.'},
+];
+
+let activeFilter='all';
+
+// ── Scroll Reveal — declared BEFORE renderJobs so it's available when jobs are injected
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('on');observer.unobserve(e.target)}
+  });
+},{threshold:.08});
+
+function renderJobs(filter){
+  const list=document.getElementById('jobsList');
+  const filtered=filter==='all'?jobs:jobs.filter(j=>j.dept===filter);
+  if(filtered.length===0){list.innerHTML='<div class="no-jobs">No open positions in this category right now. Check back soon.</div>';return}
+  list.innerHTML=filtered.map(j=>`
+    <div class="job-card sr" data-dept="${j.dept}">
+      <div class="jc-left">
+        <div class="jc-icon ${j.iconClass}">${j.icon}</div>
+        <div class="jc-info">
+          <div class="jc-title">${j.title}</div>
+          <div class="jc-meta">
+            <span class="jm">${j.dept}</span>
+            <span class="jm-dot"></span>
+            <span class="jm">${j.location}</span>
+            <span class="jm-dot"></span>
+            <span class="jm">${j.type}</span>
+            <span class="jm-dot"></span>
+            <span class="jm">${j.exp} exp</span>
+          </div>
+        </div>
+      </div>
+      <div class="jc-right">
+        ${j.tag==='hot'?'<span class="j-tag jt-hot">🔥 Hot</span>':j.tag==='new'?'<span class="j-tag jt-new">✦ New</span>':''}
+        <span class="j-tag jt-remote">${j.type==='Contract'?'Contract':'Remote'}</span>
+        <button class="apply-btn" onclick="openModal(${j.id})">Apply Now →</button>
+      </div>
+    </div>
+  `).join('');
+  // Observe newly injected job cards for scroll reveal
+  document.querySelectorAll('.job-card.sr').forEach(el=>observer.observe(el));
+  // Re-attach cursor hover to new elements
+  setTimeout(addCursorHover,50);
+}
+
+renderJobs('all');
+
+// Filters
+document.querySelectorAll('.f-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter=btn.dataset.filter;
+    renderJobs(activeFilter);
+  });
+});
+
+// ── MODAL
+let curModalStep=1,selectedExp='',skills=[],currentJobId=null;
+
+function openModal(jobId){
+  currentJobId=jobId;
+  const job=jobs.find(j=>j.id===jobId);
+  document.getElementById('mTag').textContent=job.dept;
+  document.getElementById('mTitle').textContent=job.title;
+  document.getElementById('mMeta').textContent=`${job.location} · ${job.type} · ${job.exp} experience`;
+  // Reset modal
+  resetModal();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('modalOverlay'))closeModal()});
+
+function resetModal(){
+  curModalStep=1;selectedExp='';skills=[];
+  document.getElementById('skillTags').innerHTML='';
+  document.getElementById('skillInput').value='';
+  document.getElementById('mSuccess').classList.remove('show');
+  document.getElementById('modalBody').style.display='';
+  setModalStep(1);
+  // Clear fields
+  ['a-fname','a-lname','a-email','a-phone','a-location','a-linkedin','a-portfolio','a-current','a-why','a-project'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+  document.getElementById('a-salary').selectedIndex=0;
+  document.getElementById('a-availability').selectedIndex=0;
+  document.getElementById('resumeName').style.display='none';
+  document.getElementById('a-consent').checked=false;
+  document.querySelectorAll('.exp-opt').forEach(e=>e.classList.remove('sel'));
+  document.getElementById('whyCount').textContent='0';
+}
+
+function setModalStep(n){
+  curModalStep=n;
+  [1,2,3].forEach(i=>{
+    document.getElementById(`mp-${i}`).classList.toggle('active',i===n);
+    const dot=document.getElementById(`mp${i}`);
+    dot.classList.remove('active','done');
+    if(i===n)dot.classList.add('active');
+    else if(i<n)dot.classList.add('done');
+  });
+  document.getElementById('appModal').scrollTop=0;
+}
+
+// Exp opts
+document.querySelectorAll('.exp-opt').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.exp-opt').forEach(x=>x.classList.remove('sel'));
+    el.classList.add('sel');selectedExp=el.dataset.val;
+  });
+});
+
+// Skills input
+document.getElementById('skillInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===','){
+    e.preventDefault();
+    const v=e.target.value.trim().replace(/,$/,'');
+    if(v&&!skills.includes(v)&&skills.length<10){
+      skills.push(v);
+      renderSkills();
+    }
+    e.target.value='';
+  }
+});
+function renderSkills(){
+  document.getElementById('skillTags').innerHTML=skills.map((s,i)=>`
+    <div class="skill-tag">${s}<button onclick="removeSkill(${i})">×</button></div>
+  `).join('');
+}
+window.removeSkill=function(i){skills.splice(i,1);renderSkills()};
+
+// Resume
+document.getElementById('resumeFile').addEventListener('change',e=>{
+  const f=e.target.files[0];
+  if(f){const nm=document.getElementById('resumeName');nm.style.display='block';nm.textContent='📎 '+f.name}
+});
+
+// Cover letter char count
+document.getElementById('a-why').addEventListener('input',e=>{
+  document.getElementById('whyCount').textContent=e.target.value.length;
+});
+
+// VALIDATE
+function validateP1(){
+  let ok=true;
+  const checks=[['a-fname',v=>v.length>1],['a-lname',v=>v.length>1],['a-email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],['a-location',v=>v.length>1]];
+  checks.forEach(([id,fn])=>{
+    const el=document.getElementById(id);
+    if(!fn(el.value)){el.classList.add('err');ok=false}else el.classList.remove('err');
+  });
+  return ok;
+}
+function validateP2(){
+  if(!selectedExp){alert('Please select your experience level.');return false}
+  if(skills.length===0){alert('Please add at least one skill.');return false}
+  return true;
+}
+function validateP3(){
+  let ok=true;
+  const why=document.getElementById('a-why');
+  if(why.value.length<30){why.classList.add('err');ok=false}else why.classList.remove('err');
+  if(!document.getElementById('resumeFile').files[0]){
+    document.getElementById('resumeDrop').style.borderColor='var(--red)';ok=false;
+  }else document.getElementById('resumeDrop').style.borderColor='';
+  if(!document.getElementById('a-consent').checked){alert('Please agree to the privacy policy.');return false}
+  return ok;
+}
+
+// NAV buttons
+document.getElementById('mn-next1').addEventListener('click',()=>{if(validateP1())setModalStep(2)});
+document.getElementById('mn-back2').addEventListener('click',()=>setModalStep(1));
+document.getElementById('mn-next2').addEventListener('click',()=>{if(validateP2())setModalStep(3)});
+document.getElementById('mn-back3').addEventListener('click',()=>setModalStep(2));
+document.getElementById('mn-submit').addEventListener('click',()=>{
+  if(!validateP3())return;
+  const btn=document.getElementById('mn-submit');
+  btn.textContent='Submitting...';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('modalBody').style.display='none';
+    const succ=document.getElementById('mSuccess');
+    succ.classList.add('show');
+    const job=jobs.find(j=>j.id===currentJobId);
+    document.getElementById('msRole').textContent=job.title;
+    const ref='OWL-2025-'+Math.random().toString(36).substr(2,6).toUpperCase();
+    document.getElementById('msRef').textContent='REF: '+ref;
+    btn.textContent='Submit Application';btn.disabled=false;
+  },1800);
+});
+
+// ── Observe static .sr elements (hero, perks, etc.)
+document.querySelectorAll('.sr').forEach(el=>observer.observe(el));
+
+// ── Cursor hover
+function addCursorHover(){
+  document.querySelectorAll('a,button,.job-card,.perk,.apply-btn,.f-btn,.exp-opt,.skill-tag,.file-drop').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cd.style.transform='translate(-50%,-50%) scale(2.2)';cr.style.borderColor='rgba(59,130,246,.7)'});
+    el.addEventListener('mouseleave',()=>{cd.style.transform='translate(-50%,-50%) scale(1)';cr.style.borderColor='rgba(59,130,246,.4)'});
+  });
+}
+addCursorHover();
+</script>
+</body>
+</html>

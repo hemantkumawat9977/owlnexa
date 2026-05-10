@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owlnexa — Intelligent Digital Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--bg1:#070707;--bg2:#0c0c0c;--bg3:#111;--bg4:#151515;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--border3:rgba(255,255,255,0.05);
+  --text:#fff;--text2:rgba(255,255,255,0.58);--text3:rgba(255,255,255,0.3);--text4:rgba(255,255,255,0.15);
+  --blue:#2563EB;--blue2:#3B82F6;--blue3:#60a5fa;
+  --blue-glow:rgba(37,99,235,0.28);--blue-dim:rgba(37,99,235,0.1);--blue-line:rgba(59,130,246,0.35);
+  --green:#10b981;--amber:#f59e0b;
+  --r:14px;--r2:20px;--r3:28px;
+  --sans:'Manrope',sans-serif;--display:'Sora',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+body::-webkit-scrollbar{width:4px}body::-webkit-scrollbar-track{background:var(--bg)}body::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* ── CURSOR ── */
+.c-dot,.c-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.c-dot{width:8px;height:8px;background:var(--blue2)}
+.c-ring{width:30px;height:30px;border:1.5px solid rgba(59,130,246,.4)}
+
+/* ── NAV ── */
+nav{position:fixed;inset:0 0 auto 0;z-index:500;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;background:rgba(0,0,0,.8);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+.n-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.n-mark{width:33px;height:33px}
+.n-name{font-family:var(--display);font-size:1.1rem;font-weight:700;letter-spacing:-.025em;color:#fff}
+.n-name b{font-weight:700;color:var(--blue2);font-style:normal}
+.n-links{display:flex;gap:4px}
+.n-links a{font-size:.82rem;font-weight:500;color:var(--text2);text-decoration:none;padding:7px 13px;border-radius:8px;transition:all .2s;letter-spacing:-.01em}
+.n-links a:hover{color:#fff;background:rgba(255,255,255,.055)}
+.n-right{display:flex;align-items:center;gap:10px}
+.n-sign{font-family:var(--sans);font-size:.82rem;font-weight:500;color:var(--text2);background:none;border:none;cursor:pointer;padding:7px 13px;border-radius:8px;text-decoration:none;transition:all .2s}
+.n-sign:hover{color:#fff;background:rgba(255,255,255,.055)}
+.n-cta{font-family:var(--sans);font-size:.82rem;font-weight:600;color:#fff;background:var(--blue);border:none;cursor:pointer;padding:8px 18px;border-radius:9px;text-decoration:none;letter-spacing:-.01em;transition:all .25s;display:inline-flex;align-items:center;gap:6px}
+.n-cta:hover{background:var(--blue2);box-shadow:0 4px 24px var(--blue-glow)}
+.n-cta svg{transition:transform .2s}.n-cta:hover svg{transform:translateX(2px)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 56px 80px}
+#pcanvas{position:absolute;inset:0;z-index:0;pointer-events:none}
+.h-orb1{position:absolute;width:900px;height:700px;top:-250px;right:-200px;background:radial-gradient(ellipse at 60% 40%,rgba(37,99,235,.13) 0%,transparent 65%);z-index:1;pointer-events:none;animation:orbDrift 9s ease-in-out infinite alternate}
+.h-orb2{position:absolute;width:500px;height:400px;bottom:-80px;left:5%;background:radial-gradient(circle,rgba(37,99,235,.07) 0%,transparent 70%);z-index:1;pointer-events:none;animation:orbDrift 11s 3s ease-in-out infinite alternate}
+@keyframes orbDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(16px,-24px) scale(1.06)}}
+.hero-wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;width:100%;max-width:1280px;margin:0 auto}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,.09);border:1px solid rgba(59,130,246,.28);border-radius:100px;padding:5px 14px 5px 8px;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--blue3);margin-bottom:26px;opacity:0;animation:up .7s .15s var(--ease) forwards}
+.h-blink{width:16px;height:16px;background:var(--blue-dim);border:1px solid rgba(59,130,246,.4);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.h-blink::after{content:'';width:6px;height:6px;background:var(--blue3);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.h-h1{font-family:var(--display);font-size:clamp(2.5rem,4.2vw,4rem);font-weight:800;letter-spacing:-.045em;line-height:1.08;margin-bottom:20px;opacity:0;animation:up .8s .3s var(--ease) forwards}
+.h-h1 .w{color:rgba(255,255,255,.9)}
+.h-h1 .b{background:linear-gradient(110deg,var(--blue2) 0%,var(--blue3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.h-sub{font-size:.97rem;color:var(--text2);line-height:1.8;max-width:445px;font-weight:400;margin-bottom:38px;opacity:0;animation:up .8s .45s var(--ease) forwards}
+.h-btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:up .8s .6s var(--ease) forwards}
+.b-fill{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:.87rem;font-weight:600;color:#fff;background:var(--blue);border:1px solid transparent;padding:12px 24px;border-radius:10px;text-decoration:none;transition:all .25s;letter-spacing:-.01em;white-space:nowrap}
+.b-fill:hover{background:var(--blue2);box-shadow:0 6px 28px var(--blue-glow);transform:translateY(-2px)}
+.b-ghost{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:.87rem;font-weight:500;color:var(--text2);background:rgba(255,255,255,.04);border:1px solid var(--border2);padding:12px 22px;border-radius:10px;text-decoration:none;transition:all .25s;letter-spacing:-.01em;white-space:nowrap}
+.b-ghost:hover{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
+.arr{transition:transform .2s}.b-fill:hover .arr,.b-ghost:hover .arr{transform:translateX(3px)}
+.h-proof{display:flex;align-items:center;gap:10px;margin-top:28px;opacity:0;animation:up .8s .75s var(--ease) forwards}
+.avs{display:flex}.av{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;margin-right:-7px}
+.av1{background:linear-gradient(135deg,#1d4ed8,#60a5fa)}
+.av2{background:linear-gradient(135deg,#065f46,#10b981)}
+.av3{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.h-proof-txt{font-size:.76rem;color:var(--text2);margin-left:10px}
+.h-proof-txt strong{color:#fff}
+.stars{display:inline-flex;gap:1px;color:var(--amber);font-size:.65rem;margin-right:3px}
+
+/* HERO VISUAL */
+.hv{display:flex;align-items:center;justify-content:center;position:relative;opacity:0;animation:up 1s .35s var(--ease) forwards}
+.hv-device{position:relative}
+.hv-glow{position:absolute;inset:-50px;background:radial-gradient(ellipse at center,rgba(37,99,235,.18) 0%,transparent 65%);pointer-events:none;animation:gPulse 4.5s ease-in-out infinite alternate}
+@keyframes gPulse{from{opacity:.5;transform:scale(.93)}to{opacity:1;transform:scale(1.07)}}
+.hv-float{position:absolute;background:rgba(12,12,12,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.11);border-radius:var(--r);padding:12px 16px;white-space:nowrap;pointer-events:none}
+.hv-f1{top:14%;left:-72px;animation:fl1 5s ease-in-out infinite}
+.hv-f2{bottom:18%;right:-64px;animation:fl2 5.5s 1.2s ease-in-out infinite}
+.hv-f3{top:54%;left:-55px;animation:fl1 5s 2.5s ease-in-out infinite}
+@keyframes fl1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fl2{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+.fl{font-size:.6rem;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.fv{font-family:var(--display);font-size:.95rem;font-weight:700;color:#fff}
+.fvg{color:var(--green)}.fvb{color:var(--blue3)}
+.fs{font-size:.62rem;color:var(--text3)}
+
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TRUST ── */
+.trust{padding:28px 56px;background:var(--bg1);border-top:1px solid var(--border3);border-bottom:1px solid var(--border3)}
+.trust-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.t-stats{display:flex;gap:44px;flex-wrap:wrap}
+.ts .n{font-family:var(--display);font-size:1.55rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.ts .l{font-size:.68rem;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;margin-top:3px;font-weight:500}
+.t-div{width:1px;height:44px;background:var(--border);flex-shrink:0}
+.t-logos{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.tl{font-family:var(--display);font-size:.82rem;font-weight:700;letter-spacing:-.02em;color:var(--text4);transition:color .2s}
+.tl:hover{color:var(--text3)}
+
+/* ── SECTIONS ── */
+.sec{padding:108px 56px;position:relative}
+.sec-in{max-width:1280px;margin:0 auto}
+.ey{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--blue3);margin-bottom:13px}
+.ey-bar{width:20px;height:1.5px;background:var(--blue3)}
+.sh{font-family:var(--display);font-size:clamp(1.85rem,3vw,2.75rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:14px}
+.ss{font-size:.93rem;color:var(--text2);line-height:1.78;max-width:460px;font-weight:400}
+.s-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px;gap:36px;flex-wrap:wrap}
+.s-lnk{font-size:.8rem;font-weight:600;color:var(--blue3);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:gap .2s;letter-spacing:-.01em;flex-shrink:0;padding-bottom:2px;border-bottom:1px solid transparent;transition:all .2s}
+.s-lnk:hover{gap:9px;border-bottom-color:var(--blue-line)}
+
+/* ── SERVICES ── */
+.svc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border3);border:1px solid var(--border3);border-radius:var(--r2);overflow:hidden}
+.svc{background:var(--bg1);padding:38px 34px;position:relative;overflow:hidden;transition:background .3s;cursor:default}
+.svc::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 150% 130% at 50% 105%,rgba(37,99,235,.09) 0%,transparent 55%);opacity:0;transition:opacity .35s}
+.svc:hover{background:var(--bg2)}.svc:hover::after{opacity:1}
+.si{width:44px;height:44px;background:var(--blue-dim);border:1px solid var(--blue-line);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;transition:all .3s;flex-shrink:0}
+.svc:hover .si{background:rgba(59,130,246,.18);border-color:rgba(59,130,246,.55);box-shadow:0 0 18px rgba(37,99,235,.25)}
+.si svg{width:19px;height:19px;stroke:var(--blue3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-family:var(--display);font-size:.97rem;font-weight:700;letter-spacing:-.02em;margin-bottom:9px}
+.svc p{font-size:.8rem;color:var(--text2);line-height:1.76;font-weight:400}
+.svc-arr{display:inline-flex;align-items:center;gap:4px;font-size:.73rem;font-weight:600;color:var(--blue3);margin-top:18px;opacity:0;transform:translateX(-8px);transition:all .3s;text-decoration:none;pointer-events:none}
+.svc:hover .svc-arr{opacity:1;transform:translateX(0);pointer-events:auto}
+
+/* ── PORTFOLIO ── */
+.p-g{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pc{background:var(--bg2);border:1px solid var(--border3);border-radius:var(--r2);overflow:hidden;position:relative;transition:all .32s;cursor:default}
+.pc:hover{border-color:rgba(255,255,255,.13);transform:translateY(-4px);box-shadow:0 20px 56px rgba(0,0,0,.5)}
+.pc.span2{grid-column:span 2}
+.ps{width:100%;overflow:hidden}
+.ps{aspect-ratio:16/7}.pc.span2 .ps{aspect-ratio:16/5.5}
+.p-inf{padding:22px 26px}
+.p-tag{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue3);margin-bottom:6px}
+.p-nm{font-family:var(--display);font-size:1rem;font-weight:700;letter-spacing:-.02em;margin-bottom:5px}
+.p-dc{font-size:.78rem;color:var(--text2);line-height:1.68}
+.p-ov{position:absolute;inset:0;background:rgba(37,99,235,.07);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .28s;backdrop-filter:blur(1px)}
+.pc:hover .p-ov{opacity:1}
+.p-btn{background:rgba(0,0,0,.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:9px 18px;font-family:var(--sans);font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:7px}
+
+/* ── WHY ── */
+.why-g{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:start}
+.why-feats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.wf{display:flex;gap:13px;align-items:flex-start}
+.wi{width:34px;height:34px;background:var(--blue-dim);border:1px solid var(--blue-line);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all .3s}
+.wf:hover .wi{background:rgba(59,130,246,.18);box-shadow:0 0 14px var(--blue-glow)}
+.wi svg{width:15px;height:15px;stroke:var(--blue3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wb h4{font-family:var(--display);font-size:.86rem;font-weight:700;letter-spacing:-.02em;margin-bottom:3px}
+.wb p{font-size:.76rem;color:var(--text2);line-height:1.62}
+.why-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:32px;position:relative;overflow:hidden}
+.why-card::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;background:radial-gradient(circle,rgba(37,99,235,.18) 0%,transparent 70%);pointer-events:none}
+.wc-l{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:18px}
+.wm{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.wm-n{font-size:.8rem;color:var(--text2);font-weight:500}
+.wm-bw{flex:1;height:4.5px;background:rgba(255,255,255,.07);border-radius:3px;margin:0 14px;overflow:hidden}
+.wm-b{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--blue3));width:0;animation:grow 1.5s var(--ease) forwards}
+@keyframes grow{to{width:var(--w)}}
+.wm-p{font-size:.76rem;font-weight:700;color:#fff;min-width:32px;text-align:right}
+.wd{height:1px;background:var(--border);margin:18px 0}
+.ws{display:flex;gap:20px}
+.wst .n{font-family:var(--display);font-size:1.45rem;font-weight:800;letter-spacing:-.04em;color:#fff}
+.wst .l{font-size:.67rem;color:var(--text3);margin-top:2px}
+.why-c2{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.wc2h{font-family:var(--display);font-size:.86rem;font-weight:700;margin-bottom:3px}
+.wc2p{font-size:.73rem;color:var(--text2)}
+.gc-badge{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.28);color:var(--green);font-size:.68rem;font-weight:700;padding:5px 12px;border-radius:100px;white-space:nowrap}
+
+/* ── PROCESS ── */
+.proc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:68px;position:relative}
+.proc-g::before{content:'';position:absolute;top:40px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(59,130,246,.3) 20%,rgba(59,130,246,.3) 80%,transparent 100%);z-index:0}
+.procs{text-align:center;padding:0 18px;position:relative;z-index:1}
+.proc-c{width:80px;height:80px;background:var(--bg);border:1px solid var(--border2);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 24px;position:relative;transition:all .35s}
+.proc-c::before{content:'';position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(var(--blue-line) 0deg,transparent 120deg);opacity:0;transition:opacity .3s}
+.procs:hover .proc-c{border-color:var(--blue3);box-shadow:0 0 28px var(--blue-glow)}
+.procs:hover .proc-c::before{opacity:1}
+.proc-n{font-family:var(--display);font-size:1.35rem;font-weight:800;color:var(--blue2);letter-spacing:-.04em;line-height:1}
+.procs h3{font-family:var(--display);font-size:.98rem;font-weight:700;letter-spacing:-.02em;margin-bottom:9px}
+.procs p{font-size:.78rem;color:var(--text2);line-height:1.72}
+.p-chip{display:inline-block;font-size:.63rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--blue-dim);border:1px solid var(--blue-line);color:var(--blue3);border-radius:4px;padding:3px 8px;margin-top:11px}
+
+/* ── TESTIMONIALS ── */
+.test-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tc{background:var(--bg2);border:1px solid var(--border3);border-radius:var(--r2);padding:30px;transition:all .3s;cursor:default}
+.tc:hover{border-color:rgba(255,255,255,.13);transform:translateY(-3px);box-shadow:0 18px 48px rgba(0,0,0,.4)}
+.tc-stars{display:flex;gap:2px;margin-bottom:14px}
+.tc-st{color:var(--amber);font-size:.82rem}
+.tc-q{font-size:.86rem;color:rgba(255,255,255,.73);line-height:1.8;font-style:italic;margin-bottom:22px;font-weight:400}
+.tc-a{display:flex;align-items:center;gap:11px}
+.tc-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0}
+.tc-nm{font-size:.83rem;font-weight:700;font-family:var(--display);letter-spacing:-.01em}
+.tc-rl{font-size:.7rem;color:var(--text3);margin-top:1px}
+
+/* ── FINAL CTA ── */
+.cta-s{padding:130px 56px;background:var(--bg1);text-align:center;position:relative;overflow:hidden}
+.cta-bg{position:absolute;width:700px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(37,99,235,.12) 0%,transparent 65%);pointer-events:none}
+.cta-bg2{position:absolute;width:280px;height:280px;top:15%;left:22%;background:radial-gradient(circle,rgba(59,130,246,.05) 0%,transparent 70%);pointer-events:none}
+.cta-in{max-width:650px;margin:0 auto;position:relative;z-index:2}
+.cta-h{font-family:var(--display);font-size:clamp(2rem,3.8vw,3.4rem);font-weight:800;letter-spacing:-.05em;line-height:1.07;margin-bottom:16px}
+.cta-bl{background:linear-gradient(110deg,var(--blue2),var(--blue3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-sub{font-size:.95rem;color:var(--text2);line-height:1.78;margin-bottom:42px;font-weight:400}
+.cta-acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta-trust{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:38px;flex-wrap:wrap}
+.ct-i{display:flex;align-items:center;gap:5px;font-size:.73rem;color:var(--text3);font-weight:500}
+.ct-i svg{width:13px;height:13px;stroke:var(--blue3);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--border3);padding:60px 56px 32px}
+.ft{display:grid;grid-template-columns:260px 1fr;gap:72px;margin-bottom:52px}
+.fb{max-width:260px}
+.fb-logo{display:flex;align-items:center;gap:9px;text-decoration:none;margin-bottom:14px}
+.fb-nm{font-family:var(--display);font-size:1.05rem;font-weight:700;letter-spacing:-.025em;color:#fff}
+.fb-nm em{color:var(--blue3);font-style:normal}
+.fb-d{font-size:.8rem;color:var(--text2);line-height:1.72;margin-bottom:18px}
+.fb-e{font-size:.76rem;color:var(--text3)}
+.fb-e a{color:var(--text2);text-decoration:none;transition:color .2s}.fb-e a:hover{color:var(--blue3)}
+.fc-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.fc-t{font-size:.67rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.fc-ls{display:flex;flex-direction:column;gap:9px}
+.fc-ls a{font-size:.8rem;color:var(--text2);text-decoration:none;transition:color .2s;font-weight:400}.fc-ls a:hover{color:#fff}
+.fb-bot{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid var(--border3);flex-wrap:wrap;gap:14px}
+.fb-cp{font-size:.73rem;color:var(--text3)}.fb-cp span{color:var(--blue3)}
+.fb-soc{display:flex;gap:8px}
+.soc{width:32px;height:32px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;transition:all .22s;text-decoration:none}
+.soc:hover{background:var(--blue-dim);border-color:var(--blue-line)}
+.soc svg{width:14px;height:14px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.soc:hover svg{stroke:var(--blue3)}
+
+/* ── SCROLL REVEAL ── */
+.sr{opacity:0;transform:translateY(32px);transition:opacity .72s var(--ease),transform .72s var(--ease)}
+.sr.d1{transition-delay:.08s}.sr.d2{transition-delay:.16s}.sr.d3{transition-delay:.24s}.sr.d4{transition-delay:.32s}
+.sr.on{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1080px){
+  nav,.sec,.cta-s,footer,.trust{padding-left:32px;padding-right:32px}
+  .hero{padding:120px 32px 80px}
+  .hero-wrap{grid-template-columns:1fr;gap:52px;text-align:center}
+  .h-btns,.h-proof{justify-content:center}
+  .hv{display:none}
+  .svc-g{grid-template-columns:1fr 1fr}
+  .p-g{grid-template-columns:1fr}
+  .pc.span2{grid-column:span 1}
+  .why-g{grid-template-columns:1fr;gap:56px}
+  .proc-g{grid-template-columns:1fr 1fr;gap:44px}
+  .proc-g::before{display:none}
+  .test-g{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr;gap:36px}
+  .fc-cols{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  .n-links{display:none}
+  .svc-g{grid-template-columns:1fr}
+  .proc-g{grid-template-columns:1fr}
+  .test-g{grid-template-columns:1fr}
+  .why-feats{grid-template-columns:1fr}
+  .t-stats{gap:24px}
+  .t-div{display:none}
+  .fc-cols{grid-template-columns:1fr 1fr}
+  .cta-acts{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<div class="c-dot" id="cd"></div>
+<div class="c-ring" id="cr"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#" class="n-logo">
+    <svg class="n-mark" viewBox="0 0 66 66" fill="none">
+      <circle cx="33" cy="33" r="31" fill="#0a0a0a" stroke="rgba(59,130,246,0.25)" stroke-width="1"/>
+      <ellipse cx="24" cy="31" rx="10" ry="11" fill="white"/>
+      <ellipse cx="42" cy="31" rx="8" ry="9" fill="white"/>
+      <circle cx="24" cy="32" r="5" fill="#0a0a0a"/>
+      <circle cx="42" cy="32" r="4" fill="#0a0a0a"/>
+      <circle cx="25.5" cy="30.5" r="1.6" fill="white"/>
+      <circle cx="43" cy="30.5" r="1.3" fill="white"/>
+      <path d="M20 46 Q26 41 33 41 Q40 41 46 46" stroke="rgba(59,130,246,0.5)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <path d="M16 19 C20 13 33 11 33 11 C33 11 46 13 50 19" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    </svg>
+    <span class="n-name">Owl<b>nexa</b></span>
+  </a>
+  <div class="n-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#testimonials">Clients</a>
+    <a href="owlnexa-careers.html">Careers</a>
+  </div>
+  <div class="n-right">
+    <a href="owlnexa-careers.html" class="n-sign">We're Hiring 🦉</a>
+    <a href="owlnexa-book-call.html" class="n-cta">Book a Call <svg width="13" height="13" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <canvas id="pcanvas"></canvas>
+  <div class="h-orb1"></div><div class="h-orb2"></div>
+  <div class="hero-wrap">
+    <div>
+      <div class="h-badge"><div class="h-blink"></div>Now Accepting New Clients — 2025</div>
+      <h1 class="h-h1">
+        <span class="w">Build Smart Digital</span><br>
+        <span class="w">Products That</span><br>
+        <span class="b">Grow Businesses</span>
+      </h1>
+      <p class="h-sub">We create websites, mobile apps, AI systems, and scalable software solutions for ambitious brands worldwide.</p>
+      <div class="h-btns">
+        <a href="owlnexa-book-call.html" class="b-fill">Book Free Consultation <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#work" class="b-ghost"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/></svg> View Our Work</a>
+      </div>
+      <div class="h-proof">
+        <div class="avs"><div class="av av1">AR</div><div class="av av2">MK</div><div class="av av3">PS</div></div>
+        <span class="stars">★★★★★</span>
+        <span class="h-proof-txt">Trusted by <strong>50+ businesses</strong> worldwide</span>
+      </div>
+    </div>
+    <div class="hv">
+      <div class="hv-device">
+        <div class="hv-glow"></div>
+        <!-- Laptop SVG Mockup -->
+        <svg width="500" height="320" viewBox="0 0 500 320" fill="none">
+          <!-- Lid -->
+          <rect x="20" y="10" width="460" height="272" rx="10" fill="#0a0a0a" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+          <rect x="32" y="20" width="436" height="252" rx="5" fill="#050505"/>
+          <!-- Top bar -->
+          <rect x="32" y="20" width="436" height="26" rx="5" fill="#0d0d0d" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+          <circle cx="48" cy="33" r="4" fill="#ff5f57" opacity=".7"/>
+          <circle cx="61" cy="33" r="4" fill="#ffbd2e" opacity=".7"/>
+          <circle cx="74" cy="33" r="4" fill="#28ca41" opacity=".7"/>
+          <!-- Screen layout -->
+          <!-- Left sidebar -->
+          <rect x="32" y="46" width="44" height="226" rx="0" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.04)" stroke-width=".5"/>
+          <rect x="40" y="56" width="28" height="5" rx="2" fill="rgba(37,99,235,0.5)"/>
+          <rect x="40" y="68" width="28" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="40" y="80" width="28" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="40" y="92" width="28" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="40" y="108" width="20" height="5" rx="2" fill="rgba(255,255,255,0.05)"/>
+          <!-- Main content -->
+          <rect x="82" y="50" width="380" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+          <rect x="92" y="59" width="120" height="6" rx="3" fill="rgba(255,255,255,0.08)"/>
+          <rect x="340" y="56" width="48" height="16" rx="5" fill="#2563EB"/>
+          <!-- Hero section in screen -->
+          <rect x="82" y="96" width="240" height="14" rx="3" fill="rgba(255,255,255,0.1)"/>
+          <rect x="82" y="116" width="340" height="8" rx="2" fill="rgba(255,255,255,0.05)"/>
+          <rect x="82" y="129" width="280" height="8" rx="2" fill="rgba(255,255,255,0.05)"/>
+          <rect x="82" y="148" width="72" height="20" rx="6" fill="#2563EB"/>
+          <rect x="162" y="148" width="60" height="20" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.09)" stroke-width=".5"/>
+          <!-- Cards -->
+          <rect x="82" y="182" width="100" height="72" rx="7" fill="#101010" stroke="rgba(255,255,255,0.06)" stroke-width=".8"/>
+          <rect x="91" y="191" width="20" height="20" rx="5" fill="rgba(37,99,235,0.2)"/>
+          <rect x="91" y="217" width="72" height="5" rx="2" fill="rgba(255,255,255,0.08)"/>
+          <rect x="91" y="227" width="52" height="4" rx="2" fill="rgba(255,255,255,0.04)"/>
+          <rect x="91" y="235" width="40" height="4" rx="2" fill="rgba(255,255,255,0.04)"/>
+
+          <rect x="194" y="182" width="100" height="72" rx="7" fill="#101010" stroke="rgba(255,255,255,0.06)" stroke-width=".8"/>
+          <rect x="203" y="191" width="20" height="20" rx="5" fill="rgba(37,99,235,0.2)"/>
+          <rect x="203" y="217" width="72" height="5" rx="2" fill="rgba(255,255,255,0.08)"/>
+          <rect x="203" y="227" width="60" height="4" rx="2" fill="rgba(255,255,255,0.04)"/>
+          <rect x="203" y="235" width="44" height="4" rx="2" fill="rgba(255,255,255,0.04)"/>
+
+          <rect x="306" y="182" width="156" height="72" rx="7" fill="#101010" stroke="rgba(255,255,255,0.06)" stroke-width=".8"/>
+          <!-- Chart in last card -->
+          <polyline points="316,244 332,236 348,240 364,232 380,236 396,228 412,232 428,224 444,228 454,222" stroke="#2563EB" stroke-width="1.2" fill="none"/>
+          <polyline points="316,244 332,236 348,240 364,232 380,236 396,228 412,232 428,224 444,228 454,222 454,250 316,250" fill="rgba(37,99,235,0.08)"/>
+          <rect x="316" y="188" width="56" height="6" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="316" y="198" width="72" height="5" rx="2" fill="rgba(37,99,235,0.5)"/>
+
+          <!-- Bottom status bar -->
+          <rect x="82" y="260" width="380" height="12" rx="3" fill="rgba(255,255,255,0.02)"/>
+          <rect x="88" y="263" width="40" height="4" rx="2" fill="rgba(37,99,235,0.4)"/>
+          <rect x="136" y="263" width="30" height="4" rx="2" fill="rgba(255,255,255,0.05)"/>
+
+          <!-- Base -->
+          <path d="M0 282 L20 282 L40 292 L460 292 L480 282 L500 282 L500 295 Q500 300 494 300 L6 300 Q0 300 0 295 Z" fill="#060606"/>
+          <rect x="190" y="284" width="120" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+        </svg>
+
+        <!-- Float cards -->
+        <div class="hv-float hv-f1"><div class="fl">Project Status</div><div class="fv fvg">✓ Live &amp; Deployed</div><div class="fs">SaaS Dashboard — v2.4</div></div>
+        <div class="hv-float hv-f2"><div class="fl">Performance</div><div class="fv fvb">98 / 100</div><div class="fs">Lighthouse Score</div></div>
+        <div class="hv-float hv-f3"><div class="fl">AI Automation</div><div class="fv">72h → <span class="fvg">4h</span></div><div class="fs">Task processing</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST ═══ -->
+<div class="trust">
+  <div class="trust-in">
+    <div class="t-stats">
+      <div class="ts"><div class="n" id="cn1">50</div><div class="l">Projects Delivered</div></div>
+      <div class="ts"><div class="n" id="cn2">98</div><div class="l">Client Satisfaction</div></div>
+      <div class="ts"><div class="n" id="cn3">2</div><div class="l">Avg. Revenue Growth</div></div>
+      <div class="ts"><div class="n" id="cn4">48</div><div class="l">Hours to First Build</div></div>
+    </div>
+    <div class="t-div"></div>
+    <div class="t-logos">
+      <span class="tl">NovaTech</span><span class="tl">Finspark</span><span class="tl">LoopBase</span><span class="tl">Axiom</span><span class="tl">CoreVault</span><span class="tl">Syntex AI</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services" class="sec" style="background:var(--bg)">
+  <div class="sec-in">
+    <div class="s-hdr sr">
+      <div><div class="ey"><span class="ey-bar"></span>What We Build</div><h2 class="sh">Full-Stack Digital<br>Services for Scale</h2></div>
+      <div><p class="ss">From concept to launch — we handle every layer of your product with precision engineering and exceptional design.</p><a href="#" class="s-lnk" style="margin-top:18px;display:inline-flex">Explore all services <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+    </div>
+    <div class="svc-g">
+      <div class="svc sr d1">
+        <div class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Website Development</h3>
+        <p>Pixel-perfect, blazing-fast websites and web apps. Next.js, React, Vue — engineered for performance, SEO, and conversion.</p>
+        <a href="#" class="svc-arr">Explore →</a>
+      </div>
+      <div class="svc sr d2">
+        <div class="si"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h3>Mobile App Development</h3>
+        <p>Native iOS & Android and cross-platform apps using React Native and Flutter. Smooth UX, app store optimized, scalable.</p>
+        <a href="#" class="svc-arr">Explore →</a>
+      </div>
+      <div class="svc sr d3">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>UI / UX Design</h3>
+        <p>Research-driven, conversion-focused design. Figma prototypes, design systems, and interfaces users genuinely love.</p>
+        <a href="#" class="svc-arr">Explore →</a>
+      </div>
+      <div class="svc sr d1">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M9.5 2a2.5 2.5 0 0 1 5 0v.5h5v5H19a2.5 2.5 0 0 1 0 5h.5v5h-5V17a2.5 2.5 0 0 1-5 0v.5h-5v-5H5a2.5 2.5 0 0 1 0-5h-.5v-5h5V2z"/></svg></div>
+        <h3>AI & Automation</h3>
+        <p>LLM integrations, intelligent chatbots, workflow automation, and predictive analytics. Cut costs, scale exponentially.</p>
+        <a href="#" class="svc-arr">Explore →</a>
+      </div>
+      <div class="svc sr d2">
+        <div class="si"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>SaaS Platforms</h3>
+        <p>End-to-end SaaS product development — auth, billing, dashboards, APIs. Production-grade architecture from day one.</p>
+        <a href="#" class="svc-arr">Explore →</a>
+      </div>
+      <div class="svc sr d3">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Maintenance & Support</h3>
+        <p>24/7 monitoring, security patches, performance tuning, and a dedicated team so your product always runs flawlessly.</p>
+        <a href="#" class="svc-arr">Explore →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PORTFOLIO ═══ -->
+<section id="work" class="sec" style="background:var(--bg1)">
+  <div class="sec-in">
+    <div class="s-hdr sr">
+      <div><div class="ey"><span class="ey-bar"></span>Our Work</div><h2 class="sh">Products We've<br>Built &amp; Shipped</h2></div>
+      <a href="#" class="s-lnk">View all projects <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="p-g">
+      <!-- Large -->
+      <div class="pc span2 sr">
+        <div class="ps">
+          <svg width="100%" height="100%" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="200" fill="#080808"/>
+            <rect x="0" y="0" width="800" height="28" fill="#0d0d0d" rx="0"/>
+            <circle cx="16" cy="14" r="4" fill="#ff5f57" opacity=".7"/>
+            <circle cx="28" cy="14" r="4" fill="#ffbd2e" opacity=".7"/>
+            <circle cx="40" cy="14" r="4" fill="#28ca41" opacity=".7"/>
+            <rect x="56" y="8" width="200" height="12" rx="3" fill="rgba(255,255,255,0.05)"/>
+            <!-- Sidebar -->
+            <rect x="0" y="28" width="48" height="172" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.04)" stroke-width=".5"/>
+            <rect x="8" y="36" width="32" height="5" rx="2" fill="rgba(37,99,235,0.5)"/>
+            <rect x="8" y="46" width="32" height="5" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="8" y="56" width="32" height="5" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="8" y="66" width="32" height="5" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="8" y="76" width="22" height="5" rx="2" fill="rgba(255,255,255,0.04)"/>
+            <!-- Cards -->
+            <rect x="56" y="34" width="110" height="60" rx="7" fill="#111" stroke="rgba(255,255,255,0.06)" stroke-width=".8"/>
+            <rect x="64" y="42" width="30" height="5" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="64" y="51" width="72" height="12" rx="2" fill="rgba(255,255,255,0.1)"/>
+            <rect x="64" y="67" width="40" height="4" rx="2" fill="rgba(16,185,129,0.5)"/>
+            <rect x="174" y="34" width="110" height="60" rx="7" fill="#111" stroke="rgba(255,255,255,0.06)" stroke-width=".8"/>
+            <rect x="182" y="42" width="30" height="5" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="182" y="51" width="72" height="12" rx="2" fill="rgba(255,255,255,0.1)"/>
+            <rect x="182" y="67" width="40" height="4" rx="2" fill="rgba(245,158,11,0.5)"/>
+            <rect x="292" y="34" width="110" height="60" rx="7" fill="#111" stroke="rgba(255,255,255,0.06)" stroke-width=".8"/>
+            <rect x="300" y="42" width="30" height="5" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="300" y="51" width="72" height="12" rx="2" fill="rgba(255,255,255,0.1)"/>
+            <rect x="300" y="67" width="40" height="4" rx="2" fill="rgba(37,99,235,0.5)"/>
+            <!-- Chart -->
+            <rect x="56" y="104" width="720" height="60" rx="7" fill="#0d0d0d" stroke="rgba(255,255,255,0.05)" stroke-width=".8"/>
+            <polyline points="70,154 120,144 180,148 240,138 300,143 360,132 420,137 480,126 540,131 600,122 660,127 720,118 760,122" stroke="#2563EB" stroke-width="1.4" fill="none"/>
+            <polyline points="70,154 120,144 180,148 240,138 300,143 360,132 420,137 480,126 540,131 600,122 660,127 720,118 760,122 760,162 70,162" fill="rgba(37,99,235,0.08)"/>
+            <rect x="420" y="34" width="356" height="60" rx="7" fill="#0d0d0d" stroke="rgba(255,255,255,0.05)" stroke-width=".8"/>
+            <rect x="430" y="42" width="60" height="5" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="430" y="52" width="100" height="12" rx="2" fill="rgba(37,99,235,0.2)"/>
+            <rect x="430" y="68" width="40" height="5" rx="2" fill="rgba(16,185,129,0.4)"/>
+          </svg>
+        </div>
+        <div class="p-inf"><div class="p-tag">SaaS Platform</div><div class="p-nm">AnalyticsPro — Revenue Dashboard</div><div class="p-dc">Full-stack SaaS analytics platform with real-time data, multi-tenant architecture, and automated reporting for 12k+ users.</div></div>
+        <div class="p-ov"><div class="p-btn">View Case Study →</div></div>
+      </div>
+      <!-- Card 2 -->
+      <div class="pc sr d1">
+        <div class="ps">
+          <svg width="100%" height="100%" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="180" fill="#080808"/>
+            <rect width="400" height="180" fill="url(#grad1)"/>
+            <defs><linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="rgba(37,99,235,0.12)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></linearGradient></defs>
+            <rect x="16" y="16" width="56" height="56" rx="12" fill="rgba(37,99,235,0.15)" stroke="rgba(59,130,246,0.25)" stroke-width=".8"/>
+            <rect x="26" y="26" width="36" height="4" rx="2" fill="rgba(37,99,235,0.6)"/>
+            <rect x="26" y="34" width="26" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+            <rect x="26" y="42" width="30" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+            <rect x="26" y="52" width="22" height="4" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="80" y="20" width="120" height="8" rx="3" fill="rgba(255,255,255,0.1)"/>
+            <rect x="80" y="33" width="180" height="6" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="80" y="44" width="150" height="6" rx="2" fill="rgba(255,255,255,0.04)"/>
+            <rect x="80" y="60" width="64" height="18" rx="6" fill="#2563EB"/>
+            <rect x="80" y="92" width="100" height="72" rx="8" fill="#0d0d0d" stroke="rgba(255,255,255,0.06)" stroke-width=".8"/>
+            <rect x="90" y="100" width="40" height="40" rx="5" fill="rgba(37,99,235,0.1)"/>
+            <rect x="90" y="145" width="60" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+            <rect x="90" y="154" width="40" height="4" rx="2" fill="rgba(255,255,255,0.04)"/>
+            <rect x="192" y="92" width="100" height="72" rx="8" fill="#0d0d0d" stroke="rgba(255,255,255,0.06)" stroke-width=".8"/>
+            <rect x="202" y="100" width="40" height="40" rx="5" fill="rgba(16,185,129,0.1)"/>
+            <rect x="202" y="145" width="60" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+            <rect x="202" y="154" width="44" height="4" rx="2" fill="rgba(255,255,255,0.04)"/>
+            <rect x="304" y="92" width="80" height="72" rx="8" fill="#0d0d0d" stroke="rgba(255,255,255,0.06)" stroke-width=".8"/>
+            <rect x="312" y="100" width="24" height="24" rx="4" fill="rgba(245,158,11,0.1)"/>
+            <rect x="312" y="129" width="44" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+            <rect x="312" y="138" width="36" height="4" rx="2" fill="rgba(255,255,255,0.04)"/>
+            <rect x="312" y="147" width="28" height="4" rx="2" fill="rgba(255,255,255,0.04)"/>
+            <rect x="312" y="155" width="22" height="4" rx="2" fill="rgba(255,255,255,0.04)"/>
+          </svg>
+        </div>
+        <div class="p-inf"><div class="p-tag">Mobile App</div><div class="p-nm">FinFlow — Fintech Banking App</div><div class="p-dc">Cross-platform mobile banking app with biometric auth, real-time payments, and AI-powered spend analytics.</div></div>
+        <div class="p-ov"><div class="p-btn">View Case Study →</div></div>
+      </div>
+      <!-- Card 3 -->
+      <div class="pc sr d2">
+        <div class="ps">
+          <svg width="100%" height="100%" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="180" fill="#060606"/>
+            <rect x="0" y="0" width="400" height="26" fill="#0d0d0d" stroke="rgba(255,255,255,0.04)" stroke-width=".5"/>
+            <circle cx="14" cy="13" r="3.5" fill="#ff5f57" opacity=".6"/>
+            <circle cx="25" cy="13" r="3.5" fill="#ffbd2e" opacity=".6"/>
+            <circle cx="36" cy="13" r="3.5" fill="#28ca41" opacity=".6"/>
+            <rect x="50" y="8" width="150" height="10" rx="3" fill="rgba(255,255,255,0.04)"/>
+            <rect x="344" y="7" width="48" height="12" rx="4" fill="#2563EB"/>
+            <rect x="0" y="32" width="400" height="42" fill="linear-gradient(90deg,rgba(37,99,235,0.08),transparent)"/>
+            <rect x="14" y="42" width="160" height="8" rx="3" fill="rgba(255,255,255,0.12)"/>
+            <rect x="14" y="55" width="100" height="5" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="14" y="84" width="56" height="56" rx="8" fill="rgba(37,99,235,0.1)" stroke="rgba(59,130,246,0.2)" stroke-width=".8"/>
+            <rect x="24" y="92" width="36" height="5" rx="2" fill="rgba(255,255,255,0.1)"/>
+            <rect x="24" y="101" width="28" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+            <rect x="24" y="110" width="32" height="5" rx="2" fill="rgba(37,99,235,0.5)"/>
+            <rect x="24" y="119" width="20" height="5" rx="2" fill="rgba(255,255,255,0.04)"/>
+            <rect x="78" y="84" width="56" height="56" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width=".8"/>
+            <rect x="88" y="92" width="36" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+            <rect x="88" y="101" width="28" height="5" rx="2" fill="rgba(255,255,255,0.05)"/>
+            <rect x="88" y="110" width="32" height="5" rx="2" fill="rgba(255,255,255,0.04)"/>
+            <rect x="142" y="84" width="56" height="56" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width=".8"/>
+            <!-- Chat UI -->
+            <rect x="210" y="34" width="180" height="140" rx="8" fill="#0d0d0d" stroke="rgba(255,255,255,0.07)" stroke-width=".8"/>
+            <rect x="218" y="42" width="80" height="6" rx="2" fill="rgba(255,255,255,0.08)"/>
+            <rect x="218" y="56" width="120" height="18" rx="5" fill="rgba(37,99,235,0.15)" stroke="rgba(59,130,246,0.2)" stroke-width=".5"/>
+            <rect x="225" y="61" width="80" height="4" rx="2" fill="rgba(255,255,255,0.12)"/>
+            <rect x="218" y="82" width="100" height="14" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" stroke-width=".5"/>
+            <rect x="225" y="87" width="60" height="4" rx="2" fill="rgba(255,255,255,0.08)"/>
+            <rect x="218" y="104" width="130" height="18" rx="5" fill="rgba(37,99,235,0.12)" stroke="rgba(59,130,246,0.15)" stroke-width=".5"/>
+            <rect x="225" y="109" width="88" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+            <rect x="225" y="116" width="60" height="4" rx="2" fill="rgba(255,255,255,0.07)"/>
+            <rect x="218" y="130" width="164" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+            <rect x="225" y="137" width="100" height="4" rx="2" fill="rgba(255,255,255,0.06)"/>
+            <rect x="370" y="134" width="5" height="5" rx="1" fill="rgba(37,99,235,0.6)"/>
+          </svg>
+        </div>
+        <div class="p-inf"><div class="p-tag">AI Platform</div><div class="p-nm">NexaMind — AI-Powered CRM</div><div class="p-dc">AI CRM with GPT integrations, lead scoring, automated outreach, and smart sales forecasting that increased conversion by 3×.</div></div>
+        <div class="p-ov"><div class="p-btn">View Case Study →</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why" class="sec" style="background:var(--bg)">
+  <div class="sec-in">
+    <div class="why-g">
+      <div class="sr">
+        <div class="ey"><span class="ey-bar"></span>Why Owlnexa</div>
+        <h2 class="sh">The Standard Others<br>Are Measured Against</h2>
+        <p class="ss">Senior-level engineering meets product thinking — we deliver outcomes, not just deliverables. Every project is treated like our own.</p>
+        <div class="why-feats">
+          <div class="wf"><div class="wi"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="wb"><h4>Premium UI Design</h4><p>Every pixel deliberate. Interfaces that convert and delight users.</p></div></div>
+          <div class="wf"><div class="wi"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="wb"><h4>Fast Performance</h4><p>100/100 Lighthouse scores. Sub-second load times, guaranteed.</p></div></div>
+          <div class="wf"><div class="wi"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="wb"><h4>SEO Optimised</h4><p>Technical SEO baked in from day one for organic growth.</p></div></div>
+          <div class="wf"><div class="wi"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="wb"><h4>Secure Code</h4><p>OWASP hardened. Penetration-tested, production-ready architecture.</p></div></div>
+          <div class="wf"><div class="wi"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="wb"><h4>Scalable Architecture</h4><p>Cloud-native systems built for 10 users or 10 million.</p></div></div>
+          <div class="wf"><div class="wi"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="wb"><h4>Dedicated Support</h4><p>Your team, not a ticket queue. Real engineers, real answers.</p></div></div>
+        </div>
+      </div>
+      <div class="sr d2">
+        <div class="why-card">
+          <div class="wc-l">Performance Benchmarks</div>
+          <div class="wm"><span class="wm-n">Lighthouse Score</span><div class="wm-bw"><div class="wm-b" style="--w:98%"></div></div><span class="wm-p">98</span></div>
+          <div class="wm"><span class="wm-n">Code Quality Index</span><div class="wm-bw"><div class="wm-b" style="--w:96%"></div></div><span class="wm-p">96</span></div>
+          <div class="wm"><span class="wm-n">On-Time Delivery</span><div class="wm-bw"><div class="wm-b" style="--w:99%"></div></div><span class="wm-p">99%</span></div>
+          <div class="wm"><span class="wm-n">Client Retention Rate</span><div class="wm-bw"><div class="wm-b" style="--w:94%"></div></div><span class="wm-p">94%</span></div>
+          <div class="wd"></div>
+          <div class="ws">
+            <div class="wst"><div class="n">50+</div><div class="l">Projects Shipped</div></div>
+            <div class="wst"><div class="n">4.9★</div><div class="l">Avg. Rating</div></div>
+            <div class="wst"><div class="n">3yr</div><div class="l">Avg. Client Stay</div></div>
+          </div>
+        </div>
+        <div class="why-c2">
+          <div><div class="wc2h">Zero Technical Debt Policy</div><div class="wc2p">Clean, documented, future-proof code. Every single project.</div></div>
+          <span class="gc-badge">Guaranteed ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process" class="sec" style="background:var(--bg1)">
+  <div class="sec-in">
+    <div class="sr" style="text-align:center;max-width:540px;margin:0 auto">
+      <div class="ey" style="justify-content:center"><span class="ey-bar"></span>How We Work<span class="ey-bar"></span></div>
+      <h2 class="sh">From Idea to Live<br>Product — Fast</h2>
+      <p class="ss" style="margin:0 auto;text-align:center">A proven 4-phase process designed for clarity, speed, and zero surprises from day one.</p>
+    </div>
+    <div class="proc-g">
+      <div class="procs sr d1">
+        <div class="proc-c"><div class="proc-n">01</div></div>
+        <h3>Discover</h3>
+        <p>We map your goals, audit your market, and define a bulletproof technical strategy and roadmap.</p>
+        <span class="p-chip">Week 1</span>
+      </div>
+      <div class="procs sr d2">
+        <div class="proc-c"><div class="proc-n">02</div></div>
+        <h3>Design</h3>
+        <p>High-fidelity Figma designs, interactive prototypes, and a complete design system — approved before development.</p>
+        <span class="p-chip">Week 2–3</span>
+      </div>
+      <div class="procs sr d3">
+        <div class="proc-c"><div class="proc-n">03</div></div>
+        <h3>Develop</h3>
+        <p>Agile sprints with daily updates, weekly demos, rigorous QA, and CI/CD pipelines throughout.</p>
+        <span class="p-chip">Week 4–8+</span>
+      </div>
+      <div class="procs sr d4">
+        <div class="proc-c"><div class="proc-n">04</div></div>
+        <h3>Launch</h3>
+        <p>Zero-downtime deployment, post-launch monitoring, dedicated support, and iterative improvements.</p>
+        <span class="p-chip">Go Live</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials" class="sec" style="background:var(--bg)">
+  <div class="sec-in">
+    <div class="s-hdr sr">
+      <div><div class="ey"><span class="ey-bar"></span>Client Stories</div><h2 class="sh">What Our Clients<br>Say About Us</h2></div>
+      <p class="ss">Real results from real businesses. We let our work — and our clients — do the talking.</p>
+    </div>
+    <div class="test-g">
+      <div class="tc sr d1">
+        <div class="tc-stars"><span class="tc-st">★</span><span class="tc-st">★</span><span class="tc-st">★</span><span class="tc-st">★</span><span class="tc-st">★</span></div>
+        <p class="tc-q">"Owlnexa didn't just build our platform — they transformed how our entire business operates. The SaaS dashboard has a 98 Lighthouse score and our conversion rate jumped 40% in the first month."</p>
+        <div class="tc-a"><div class="tc-av" style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)">AR</div><div><div class="tc-nm">Aryan Rathore</div><div class="tc-rl">CEO, Finspark Technologies</div></div></div>
+      </div>
+      <div class="tc sr d2">
+        <div class="tc-stars"><span class="tc-st">★</span><span class="tc-st">★</span><span class="tc-st">★</span><span class="tc-st">★</span><span class="tc-st">★</span></div>
+        <p class="tc-q">"We hired three agencies before Owlnexa. None delivered. These guys took our vague idea and shipped a polished mobile app in 6 weeks. The UI is genuinely world-class — our users love it."</p>
+        <div class="tc-a"><div class="tc-av" style="background:linear-gradient(135deg,#065f46,#10b981)">MK</div><div><div class="tc-nm">Maya Khan</div><div class="tc-rl">Founder, LoopBase</div></div></div>
+      </div>
+      <div class="tc sr d3">
+        <div class="tc-stars"><span class="tc-st">★</span><span class="tc-st">★</span><span class="tc-st">★</span><span class="tc-st">★</span><span class="tc-st">★</span></div>
+        <p class="tc-q">"The AI automation system reduced our manual processing time from 72 hours to 4 hours per week. ROI in the first month was insane. These are true engineers, not template builders."</p>
+        <div class="tc-a"><div class="tc-av" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">PS</div><div><div class="tc-nm">Priya Sharma</div><div class="tc-rl">COO, Axiom Ventures</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="cta-s">
+  <div class="cta-bg"></div><div class="cta-bg2"></div>
+  <div class="cta-in sr">
+    <div class="ey" style="justify-content:center;margin-bottom:18px"><span class="ey-bar"></span>Ready to Build?<span class="ey-bar"></span></div>
+    <h2 class="cta-h">Let's Build Something<br><span class="cta-bl">Powerful Together</span></h2>
+    <p class="cta-sub">Take your business to the next level with Owlnexa. From concept to launch — we make it happen. Book a free strategy call today, no strings attached.</p>
+    <div class="cta-acts">
+      <a href="owlnexa-book-call.html" class="b-fill" style="font-size:.9rem;padding:14px 28px">Start Your Project <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="owlnexa-book-call.html" class="b-ghost" style="font-size:.9rem;padding:14px 24px">Schedule Free Call</a>
+    </div>
+    <div class="cta-trust">
+      <div class="ct-i"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>No commitment</div>
+      <div class="ct-i"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Reply in 24 hours</div>
+      <div class="ct-i"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Free roadmap included</div>
+      <div class="ct-i"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>NDA on request</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft">
+    <div class="fb">
+      <a href="#" class="fb-logo">
+        <svg width="28" height="28" viewBox="0 0 66 66" fill="none"><circle cx="33" cy="33" r="31" fill="#0d0d0d" stroke="rgba(59,130,246,0.25)" stroke-width="1"/><ellipse cx="24" cy="31" rx="10" ry="11" fill="white"/><ellipse cx="42" cy="31" rx="8" ry="9" fill="white"/><circle cx="24" cy="32" r="5" fill="#0d0d0d"/><circle cx="42" cy="32" r="4" fill="#0d0d0d"/></svg>
+        <span class="fb-nm">Owl<em>nexa</em></span>
+      </a>
+      <p class="fb-d">We build digital products that grow businesses — websites, apps, AI, and SaaS, engineered for the ambitious.</p>
+      <div class="fb-e"><div>📧 <a href="mailto:hello@owlnexa.com">hello@owlnexa.com</a></div><div style="margin-top:4px">🌐 <a href="#">owlnexa.com</a></div></div>
+    </div>
+    <div class="fc-cols">
+      <div><div class="fc-t">Services</div><div class="fc-ls"><a href="#">Website Dev</a><a href="#">Mobile Apps</a><a href="#">UI / UX Design</a><a href="#">AI Automation</a><a href="#">SaaS Platforms</a><a href="#">Maintenance</a></div></div>
+      <div><div class="fc-t">Company</div><div class="fc-ls"><a href="#">About Us</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="owlnexa-careers.html">Careers</a><a href="#">Blog</a></div></div>
+      <div><div class="fc-t">Resources</div><div class="fc-ls"><a href="#">Case Studies</a><a href="#">Tech Stack</a><a href="#">Pricing</a><a href="#">FAQ</a><a href="#">Docs</a></div></div>
+      <div><div class="fc-t">Legal</div><div class="fc-ls"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a><a href="#">NDA Template</a></div></div>
+    </div>
+  </div>
+  <div class="fb-bot">
+    <p class="fb-cp">© 2025 <span>Owlnexa.com</span> — All rights reserved. Built with precision. 🦉</p>
+    <div class="fb-soc">
+      <a href="#" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="#" class="soc"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      <a href="#" class="soc"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a href="#" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── Custom cursor
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.svc,.tc,.pc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cd.style.transform='translate(-50%,-50%) scale(2.2)';cr.style.transform='translate(-50%,-50%) scale(1.5)';cr.style.borderColor='rgba(59,130,246,.65)'});
+  el.addEventListener('mouseleave',()=>{cd.style.transform='translate(-50%,-50%) scale(1)';cr.style.transform='translate(-50%,-50%) scale(1)';cr.style.borderColor='rgba(59,130,246,.4)'});
+});
+
+// ─── Canvas particles
+const canvas=document.getElementById('pcanvas');
+const ctx=canvas.getContext('2d');
+let W,H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+const pts=Array.from({length:90},()=>({x:Math.random()*1200,y:Math.random()*800,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.1+.3,a:Math.random()}));
+function drawGrid(){ctx.strokeStyle='rgba(59,130,246,0.028)';ctx.lineWidth=.5;for(let x=0;x<W;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=64){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}
+function tick(){
+  ctx.clearRect(0,0,W,H);drawGrid();
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    p.a+=.006;const al=Math.sin(p.a)*.55;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(59,130,246,${al})`;ctx.fill();
+  });
+  requestAnimationFrame(tick);
+}
+tick();
+
+// ─── Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
+
+// ─── Counter
+function countUp(el,t,s=''){let c=0;const i=t/55;const tm=setInterval(()=>{c+=i;if(c>=t){c=t;clearInterval(tm)}el.textContent=Math.floor(c)+s},20)}
+const co=new IntersectionObserver(en=>{
+  if(en[0].isIntersecting){
+    countUp(document.getElementById('cn1'),50,'+');
+    countUp(document.getElementById('cn2'),98,'%');
+    countUp(document.getElementById('cn3'),2,'×');
+    countUp(document.getElementById('cn4'),48,'h');
+    co.disconnect();
+  }
+},{threshold:.5});
+const tr=document.querySelector('.trust');if(tr)co.observe(tr);
+
+// ─── Nav shadow on scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.boxShadow=scrollY>30?'0 1px 32px rgba(0,0,0,.7)':'none';
+});
+</script>
+</body>
+</html>

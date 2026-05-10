@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Free Call — Owlnexa</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--bg1:#070707;--bg2:#0c0c0c;--bg3:#111;--bg4:#161616;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#fff;--t2:rgba(255,255,255,0.58);--t3:rgba(255,255,255,0.3);--t4:rgba(255,255,255,0.12);
+  --blue:#2563EB;--blue2:#3B82F6;--blue3:#60a5fa;
+  --glow:rgba(37,99,235,0.25);--dim:rgba(37,99,235,0.1);--line:rgba(59,130,246,0.3);
+  --green:#10b981;--red:#ef4444;--amber:#f59e0b;
+  --r:12px;--r2:18px;--r3:26px;
+  --sans:'Manrope',sans-serif;--disp:'Sora',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+body::-webkit-scrollbar{width:3px}body::-webkit-scrollbar-thumb{background:var(--blue)}
+
+/* CURSOR */
+.cd,.cr{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%)}
+.cd{width:7px;height:7px;background:var(--blue2);transition:transform .15s}
+.cr{width:28px;height:28px;border:1.5px solid rgba(59,130,246,.4);transition:all .18s}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(0,0,0,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nl{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nl svg{width:30px;height:30px}
+.nn{font-family:var(--disp);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:#fff}
+.nn em{color:var(--blue3);font-style:normal}
+.nb{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--t2);padding:7px 14px;border-radius:8px;text-decoration:none;border:1px solid var(--border);transition:all .2s}
+.nb:hover{color:#fff;border-color:var(--border2);background:rgba(255,255,255,.05)}
+
+/* WRAPPER */
+.page{min-height:100vh;padding:100px 24px 60px;display:flex;align-items:flex-start;justify-content:center;position:relative;overflow:hidden}
+.bg-orb1{position:fixed;width:700px;height:600px;top:-200px;right:-100px;background:radial-gradient(ellipse,rgba(37,99,235,.12) 0%,transparent 65%);pointer-events:none;z-index:0;animation:od 9s ease-in-out infinite alternate}
+.bg-orb2{position:fixed;width:400px;height:400px;bottom:0;left:-80px;background:radial-gradient(circle,rgba(37,99,235,.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+@keyframes od{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(20px,-16px)}}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(59,130,246,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.028) 1px,transparent 1px);background-size:60px 60px;z-index:0;pointer-events:none;mask-image:radial-gradient(ellipse 80% 80% at 50% 40%,black,transparent)}
+
+.container{position:relative;z-index:2;width:100%;max-width:960px;display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:start}
+
+/* LEFT PANEL */
+.left{position:sticky;top:100px}
+.l-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue3);margin-bottom:16px}
+.l-bar{width:18px;height:1.5px;background:var(--blue3)}
+.l-title{font-family:var(--disp);font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:14px}
+.l-title span{background:linear-gradient(110deg,var(--blue2),var(--blue3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.l-sub{font-size:.88rem;color:var(--t2);line-height:1.78;margin-bottom:32px}
+.l-perks{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.lp{display:flex;align-items:center;gap:12px;font-size:.82rem;color:var(--t2)}
+.lp-icon{width:30px;height:30px;background:var(--dim);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lp-icon svg{width:13px;height:13px;stroke:var(--blue3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.l-divider{height:1px;background:var(--border);margin-bottom:28px}
+.l-team{display:flex;align-items:center;gap:12px}
+.l-avs{display:flex}.l-av{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-right:-8px}
+.la1{background:linear-gradient(135deg,#1d4ed8,#60a5fa)}
+.la2{background:linear-gradient(135deg,#065f46,#10b981)}
+.la3{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.l-team-txt{font-size:.78rem;color:var(--t2)}.l-team-txt strong{color:#fff;display:block;font-size:.84rem}
+
+/* FORM CARD */
+.form-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r3);overflow:hidden}
+
+/* STEP PROGRESS */
+.step-progress{padding:24px 32px;border-bottom:1px solid var(--border);background:var(--bg3)}
+.sp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sp-label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.sp-count{font-family:var(--disp);font-size:.78rem;font-weight:700;color:var(--blue3)}
+.sp-steps{display:flex;align-items:center;gap:0}
+.sp-step{display:flex;align-items:center;gap:0;flex:1}
+.sp-circle{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--t3);background:var(--bg);transition:all .4s;flex-shrink:0;position:relative}
+.sp-step.active .sp-circle{border-color:var(--blue2);background:var(--blue);color:#fff;box-shadow:0 0 16px var(--glow)}
+.sp-step.done .sp-circle{border-color:var(--green);background:rgba(16,185,129,.12);color:var(--green)}
+.sp-step.done .sp-circle::after{content:'✓';font-size:.7rem}
+.sp-step.done .sp-num{display:none}
+.sp-line{flex:1;height:1.5px;background:var(--border);transition:background .4s;margin:0 6px}
+.sp-step.done .sp-line{background:var(--green)}
+.sp-step:last-child .sp-line{display:none}
+.sp-step-label{font-size:.68rem;color:var(--t3);margin-top:6px;text-align:center;font-weight:500;transition:color .3s;white-space:nowrap}
+.sp-step.active .sp-step-label{color:var(--blue3)}
+.sp-step.done .sp-step-label{color:var(--green)}
+.sp-step-wrap{display:flex;flex-direction:column;align-items:center;flex:1}
+
+/* FORM BODY */
+.form-body{padding:32px}
+
+/* STEP PANELS */
+.step-panel{display:none;animation:fadeIn .4s var(--ease)}
+.step-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.panel-title{font-family:var(--disp);font-size:1.15rem;font-weight:700;letter-spacing:-.025em;margin-bottom:6px}
+.panel-sub{font-size:.82rem;color:var(--t2);margin-bottom:28px;line-height:1.6}
+
+/* SERVICE SELECTOR */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.svc-opt{background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:12px;-webkit-user-select:none;user-select:none}
+.svc-opt:hover{border-color:var(--border2);background:var(--bg4)}
+.svc-opt.selected{border-color:var(--blue2);background:var(--dim)}
+.so-icon{width:32px;height:32px;background:rgba(255,255,255,.04);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s}
+.svc-opt.selected .so-icon{background:var(--dim);border:1px solid var(--line)}
+.so-icon svg{width:15px;height:15px;stroke:var(--t3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.svc-opt.selected .so-icon svg{stroke:var(--blue3)}
+.so-check{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border2);margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.svc-opt.selected .so-check{background:var(--blue);border-color:var(--blue);box-shadow:0 0 8px var(--glow)}
+.svc-opt.selected .so-check::after{content:'✓';font-size:.55rem;color:#fff;font-weight:700}
+.so-name{font-size:.8rem;font-weight:600;letter-spacing:-.01em;color:var(--t2);transition:color .25s}
+.svc-opt.selected .so-name{color:#fff}
+
+/* BUDGET SLIDER */
+.budget-section{margin-bottom:24px}
+.sl-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sl-title{font-size:.8rem;font-weight:600;color:var(--t2)}
+.sl-value{font-family:var(--disp);font-size:.88rem;font-weight:700;color:var(--blue3)}
+.budget-opts{display:flex;gap:8px;flex-wrap:wrap}
+.b-opt{font-size:.75rem;font-weight:600;color:var(--t3);background:var(--bg3);border:1.5px solid var(--border);padding:7px 14px;border-radius:8px;cursor:pointer;transition:all .25s;-webkit-user-select:none;user-select:none}
+.b-opt:hover{border-color:var(--border2);color:var(--t2)}
+.b-opt.selected{border-color:var(--blue2);background:var(--dim);color:var(--blue3)}
+
+/* TIMELINE */
+.timeline-section{margin-bottom:8px}
+.tl-opts{display:flex;gap:8px}
+.tl-opt{flex:1;font-size:.75rem;font-weight:600;color:var(--t3);background:var(--bg3);border:1.5px solid var(--border);padding:10px 8px;border-radius:8px;cursor:pointer;transition:all .25s;text-align:center;-webkit-user-select:none;user-select:none}
+.tl-opt:hover{border-color:var(--border2);color:var(--t2)}
+.tl-opt.selected{border-color:var(--blue2);background:var(--dim);color:var(--blue3)}
+
+/* FORM FIELDS */
+.field{margin-bottom:18px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.75rem;font-weight:600;color:var(--t2);margin-bottom:7px;letter-spacing:.02em}
+label span{color:var(--red);margin-left:2px}
+.inp,.sel,.ta{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r);padding:12px 14px;font-family:var(--sans);font-size:.85rem;color:#fff;outline:none;transition:all .25s;-webkit-appearance:none;appearance:none}
+.inp::placeholder,.ta::placeholder{color:var(--t3)}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--blue2);background:var(--bg4);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.inp.error,.sel.error,.ta.error{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,.1)}
+.field-err{font-size:.72rem;color:var(--red);margin-top:5px;display:none}
+.field-err.show{display:block}
+.sel{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.sel option{background:var(--bg3);color:#fff}
+.ta{resize:vertical;min-height:100px;line-height:1.6}
+
+/* FILE UPLOAD */
+.file-zone{border:1.5px dashed var(--border2);border-radius:var(--r);padding:24px;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.file-zone:hover,.file-zone.drag{border-color:var(--blue2);background:var(--dim)}
+.file-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.fz-icon{font-size:1.6rem;margin-bottom:8px}
+.fz-title{font-size:.82rem;font-weight:600;margin-bottom:4px}
+.fz-sub{font-size:.72rem;color:var(--t3)}
+.fz-name{font-size:.78rem;color:var(--blue3);margin-top:6px;font-weight:600;display:none}
+
+/* SCHEDULE GRID */
+.sched-section{margin-bottom:24px}
+.sched-title{font-size:.78rem;font-weight:600;color:var(--t2);margin-bottom:10px}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.t-slot{font-size:.76rem;font-weight:600;color:var(--t3);background:var(--bg3);border:1.5px solid var(--border);padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .25s;text-align:center;-webkit-user-select:none;user-select:none}
+.t-slot:hover:not(.taken){border-color:var(--border2);color:var(--t2)}
+.t-slot.selected{border-color:var(--blue2);background:var(--dim);color:var(--blue3)}
+.t-slot.taken{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.tz-note{font-size:.7rem;color:var(--t3);margin-top:6px;text-align:center}
+
+/* FORM NAV */
+.form-nav{display:flex;align-items:center;justify-content:space-between;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+.btn-back{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:.82rem;font-weight:500;color:var(--t2);background:none;border:1.5px solid var(--border);padding:10px 18px;border-radius:9px;cursor:pointer;transition:all .25s}
+.btn-back:hover{color:#fff;border-color:var(--border2);background:rgba(255,255,255,.04)}
+.btn-next,.btn-submit{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:.85rem;font-weight:600;color:#fff;background:var(--blue);border:none;padding:11px 24px;border-radius:9px;cursor:pointer;transition:all .25s;letter-spacing:-.01em}
+.btn-next:hover,.btn-submit:hover{background:var(--blue2);box-shadow:0 6px 24px var(--glow);transform:translateY(-1px)}
+.btn-next svg,.btn-submit svg{transition:transform .2s}
+.btn-next:hover svg,.btn-submit:hover svg{transform:translateX(3px)}
+.btn-next:disabled,.btn-submit:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* SUCCESS */
+.success-screen{display:none;text-align:center;padding:52px 32px;animation:fadeIn .6s var(--ease)}
+.success-screen.show{display:block}
+.success-check{width:72px;height:72px;background:rgba(16,185,129,.12);border:1.5px solid rgba(16,185,129,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;animation:scaleIn .5s .2s var(--ease) both}
+@keyframes scaleIn{from{transform:scale(0)}to{transform:scale(1)}}
+.success-check svg{width:28px;height:28px;stroke:var(--green);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.s-title{font-family:var(--disp);font-size:1.5rem;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.s-sub{font-size:.88rem;color:var(--t2);line-height:1.76;max-width:400px;margin:0 auto 28px}
+.s-detail{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:20px;max-width:380px;margin:0 auto 28px;text-align:left}
+.sd-row{display:flex;justify-content:space-between;font-size:.78rem;padding:7px 0;border-bottom:1px solid var(--border3,rgba(255,255,255,.04))}
+.sd-row:last-child{border:none}
+.sd-row span:first-child{color:var(--t3)}
+.sd-row span:last-child{color:#fff;font-weight:600;font-family:var(--disp)}
+
+/* RESP */
+@media(max-width:860px){.container{grid-template-columns:1fr}.left{position:static}}
+@media(max-width:600px){nav{padding:0 20px}.page{padding:86px 16px 48px}.form-body{padding:24px 20px}.step-progress{padding:20px}.svc-grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}.tl-opts{flex-wrap:wrap}.time-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="cd" id="cd"></div>
+<div class="cr" id="cr"></div>
+
+<nav>
+  <a href="owlnexa-premium.html" class="nl">
+    <svg viewBox="0 0 66 66" fill="none"><circle cx="33" cy="33" r="31" fill="#0a0a0a" stroke="rgba(59,130,246,0.25)" stroke-width="1"/><ellipse cx="24" cy="31" rx="10" ry="11" fill="white"/><ellipse cx="42" cy="31" rx="8" ry="9" fill="white"/><circle cx="24" cy="32" r="5" fill="#0a0a0a"/><circle cx="42" cy="32" r="4" fill="#0a0a0a"/><circle cx="25.5" cy="30.5" r="1.6" fill="white"/><circle cx="43" cy="30.5" r="1.3" fill="white"/></svg>
+    <span class="nn">Owl<em>nexa</em></span>
+  </a>
+  <div style="display:flex;gap:8px"><a href="owlnexa-careers.html" class="nb">Careers</a><a href="owlnexa-premium.html" class="nb">← Home</a></div>
+</nav>
+
+<div class="page">
+  <div class="bg-orb1"></div><div class="bg-orb2"></div><div class="bg-grid"></div>
+
+  <div class="container">
+    <!-- LEFT PANEL -->
+    <div class="left">
+      <div class="l-eyebrow"><span class="l-bar"></span>Free Consultation</div>
+      <h1 class="l-title">Let's Talk About<br>Your <span>Project</span></h1>
+      <p class="l-sub">Book a free 30-minute strategy call. We'll review your goals and build a custom roadmap — no strings attached.</p>
+      <div class="l-perks">
+        <div class="lp"><div class="lp-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Free 30-min strategy session</div>
+        <div class="lp"><div class="lp-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Custom tech roadmap included</div>
+        <div class="lp"><div class="lp-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Project cost estimate</div>
+        <div class="lp"><div class="lp-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>NDA available on request</div>
+        <div class="lp"><div class="lp-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Response within 24 hours</div>
+      </div>
+      <div class="l-divider"></div>
+      <div class="l-team">
+        <div class="l-avs"><div class="l-av la1">AR</div><div class="l-av la2">MK</div><div class="l-av la3">PS</div></div>
+        <div class="l-team-txt"><strong>Meet our team</strong>Senior engineers ready to help</div>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+      <!-- Progress -->
+      <div class="step-progress">
+        <div class="sp-header">
+          <span class="sp-label">Your Journey</span>
+          <span class="sp-count" id="stepCount">Step 1 of 3</span>
+        </div>
+        <div class="sp-steps">
+          <div class="sp-step active" id="spStep1">
+            <div class="sp-step-wrap">
+              <div class="sp-circle"><span class="sp-num">1</span></div>
+              <div class="sp-step-label">Project</div>
+            </div>
+            <div class="sp-line"></div>
+          </div>
+          <div class="sp-step" id="spStep2">
+            <div class="sp-step-wrap">
+              <div class="sp-circle"><span class="sp-num">2</span></div>
+              <div class="sp-step-label">Details</div>
+            </div>
+            <div class="sp-line"></div>
+          </div>
+          <div class="sp-step" id="spStep3">
+            <div class="sp-step-wrap">
+              <div class="sp-circle"><span class="sp-num">3</span></div>
+              <div class="sp-step-label">Schedule</div>
+            </div>
+            <div class="sp-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM BODY -->
+      <div class="form-body" id="formBody">
+
+        <!-- STEP 1: Project -->
+        <div class="step-panel active" id="step1">
+          <div class="panel-title">What are you building?</div>
+          <p class="panel-sub">Select the services you need — choose all that apply.</p>
+
+          <div class="svc-grid" id="svcGrid">
+            <div class="svc-opt" data-val="website">
+              <div class="so-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+              <span class="so-name">Website Dev</span>
+              <div class="so-check"></div>
+            </div>
+            <div class="svc-opt" data-val="mobile">
+              <div class="so-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+              <span class="so-name">Mobile App</span>
+              <div class="so-check"></div>
+            </div>
+            <div class="svc-opt" data-val="uiux">
+              <div class="so-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+              <span class="so-name">UI/UX Design</span>
+              <div class="so-check"></div>
+            </div>
+            <div class="svc-opt" data-val="ai">
+              <div class="so-icon"><svg viewBox="0 0 24 24"><path d="M9.5 2a2.5 2.5 0 0 1 5 0v.5h5v5H19a2.5 2.5 0 0 1 0 5h.5v5h-5V17a2.5 2.5 0 0 1-5 0v.5h-5v-5H5a2.5 2.5 0 0 1 0-5h-.5v-5h5V2z"/></svg></div>
+              <span class="so-name">AI Automation</span>
+              <div class="so-check"></div>
+            </div>
+            <div class="svc-opt" data-val="saas">
+              <div class="so-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+              <span class="so-name">SaaS Platform</span>
+              <div class="so-check"></div>
+            </div>
+            <div class="svc-opt" data-val="other">
+              <div class="so-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+              <span class="so-name">Other / Not Sure</span>
+              <div class="so-check"></div>
+            </div>
+          </div>
+
+          <div class="budget-section">
+            <div class="sl-label"><span class="sl-title">Project Budget</span><span class="sl-value" id="budgetDisplay">Not selected</span></div>
+            <div class="budget-opts">
+              <div class="b-opt" data-val="<5k">Under $5k</div>
+              <div class="b-opt" data-val="5-15k">$5k–$15k</div>
+              <div class="b-opt" data-val="15-50k">$15k–$50k</div>
+              <div class="b-opt" data-val="50k+">$50k+</div>
+              <div class="b-opt" data-val="discuss">Let's Discuss</div>
+            </div>
+          </div>
+
+          <div class="timeline-section">
+            <div class="sl-label"><span class="sl-title">When do you want to start?</span></div>
+            <div class="tl-opts">
+              <div class="tl-opt" data-val="asap">ASAP</div>
+              <div class="tl-opt" data-val="1month">1 Month</div>
+              <div class="tl-opt" data-val="3months">1–3 Months</div>
+              <div class="tl-opt" data-val="flexible">Flexible</div>
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <div></div>
+            <button class="btn-next" id="next1">Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Contact Details -->
+        <div class="step-panel" id="step2">
+          <div class="panel-title">Tell us about yourself</div>
+          <p class="panel-sub">We'll use this to prepare for the call and send you the meeting link.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label>First Name<span>*</span></label>
+              <input type="text" class="inp" id="fname" placeholder="Aryan">
+              <div class="field-err" id="fnameErr">Please enter your first name</div>
+            </div>
+            <div class="field">
+              <label>Last Name<span>*</span></label>
+              <input type="text" class="inp" id="lname" placeholder="Rathore">
+              <div class="field-err" id="lnameErr">Please enter your last name</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Work Email<span>*</span></label>
+            <input type="email" class="inp" id="email" placeholder="aryan@company.com">
+            <div class="field-err" id="emailErr">Please enter a valid email address</div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Phone Number</label>
+              <input type="tel" class="inp" id="phone" placeholder="+91 98765 43210">
+            </div>
+            <div class="field">
+              <label>Company / Startup</label>
+              <input type="text" class="inp" id="company" placeholder="Finspark Inc.">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Your Role<span>*</span></label>
+            <select class="sel" id="role">
+              <option value="" disabled selected>Select your role</option>
+              <option>Founder / CEO</option>
+              <option>CTO / Tech Lead</option>
+              <option>Product Manager</option>
+              <option>Marketing / Growth</option>
+              <option>Freelancer / Agency</option>
+              <option>Other</option>
+            </select>
+            <div class="field-err" id="roleErr">Please select your role</div>
+          </div>
+
+          <div class="field">
+            <label>Tell us about your project<span>*</span></label>
+            <textarea class="ta" id="desc" placeholder="Briefly describe what you want to build, current challenges, and what success looks like for you..."></textarea>
+            <div class="field-err" id="descErr">Please share a brief description</div>
+          </div>
+
+          <div class="field">
+            <label>How did you find us?</label>
+            <select class="sel" id="source">
+              <option value="" disabled selected>Select a source</option>
+              <option>Google Search</option>
+              <option>LinkedIn</option>
+              <option>Referral / Word of Mouth</option>
+              <option>Instagram / Social Media</option>
+              <option>GitHub</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn-back" id="back2">← Back</button>
+            <button class="btn-next" id="next2">Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Schedule -->
+        <div class="step-panel" id="step3">
+          <div class="panel-title">Pick your preferred slot</div>
+          <p class="panel-sub">All times are in IST (India Standard Time). 30-minute video call via Google Meet.</p>
+
+          <div class="sched-section">
+            <div class="sched-title">This Week — <span style="color:var(--blue3)">Mon 28 April to Fri 2 May</span></div>
+            <div style="margin-bottom:12px"></div>
+
+            <div style="margin-bottom:14px">
+              <div class="sched-title">Monday, April 28</div>
+              <div class="time-grid">
+                <div class="t-slot" data-date="Mon Apr 28" data-time="10:00 AM">10:00 AM</div>
+                <div class="t-slot" data-date="Mon Apr 28" data-time="11:30 AM">11:30 AM</div>
+                <div class="t-slot taken" data-date="Mon Apr 28" data-time="2:00 PM">2:00 PM</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px">
+              <div class="sched-title">Tuesday, April 29</div>
+              <div class="time-grid">
+                <div class="t-slot taken" data-date="Tue Apr 29" data-time="9:30 AM">9:30 AM</div>
+                <div class="t-slot" data-date="Tue Apr 29" data-time="12:00 PM">12:00 PM</div>
+                <div class="t-slot" data-date="Tue Apr 29" data-time="4:00 PM">4:00 PM</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px">
+              <div class="sched-title">Wednesday, April 30</div>
+              <div class="time-grid">
+                <div class="t-slot" data-date="Wed Apr 30" data-time="10:30 AM">10:30 AM</div>
+                <div class="t-slot" data-date="Wed Apr 30" data-time="2:30 PM">2:30 PM</div>
+                <div class="t-slot" data-date="Wed Apr 30" data-time="5:00 PM">5:00 PM</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sched-title">Thursday, May 1</div>
+              <div class="time-grid">
+                <div class="t-slot" data-date="Thu May 1" data-time="11:00 AM">11:00 AM</div>
+                <div class="t-slot taken" data-date="Thu May 1" data-time="1:00 PM">1:00 PM</div>
+                <div class="t-slot" data-date="Thu May 1" data-time="3:30 PM">3:30 PM</div>
+              </div>
+            </div>
+
+            <div class="tz-note">🕐 Times shown in IST · <span style="color:var(--red);font-size:.68rem">Strikethrough = Booked</span></div>
+            <div class="field-err" id="slotErr" style="display:none;margin-top:8px">Please select a time slot to continue</div>
+          </div>
+
+          <div class="field">
+            <label>Anything else to add? <span style="color:var(--t3);font-weight:400">(optional)</span></label>
+            <textarea class="ta" id="notes" style="min-height:80px" placeholder="Any questions, specific topics to cover, or preferred meeting platform..."></textarea>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn-back" id="back3">← Back</button>
+            <button class="btn-submit" id="submitBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.82-.82a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Confirm Booking
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /form-body -->
+
+      <!-- SUCCESS -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="s-title">You're All Set! 🎉</div>
+        <p class="s-sub">Your consultation is booked. Check your inbox for a calendar invite and meeting link. We can't wait to meet you!</p>
+        <div class="s-detail" id="bookingDetail"></div>
+        <a href="owlnexa-premium.html" style="display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:.84rem;font-weight:600;color:var(--blue3);text-decoration:none;border:1.5px solid var(--line);padding:10px 22px;border-radius:9px;transition:all .25s" onmouseover="this.style.background='var(--dim)'" onmouseout="this.style.background='transparent'">← Return to Homepage</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// Cursor
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.svc-opt,.b-opt,.tl-opt,.t-slot').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cd.style.transform='translate(-50%,-50%) scale(2)';cr.style.borderColor='rgba(59,130,246,.7)'});
+  el.addEventListener('mouseleave',()=>{cd.style.transform='translate(-50%,-50%) scale(1)';cr.style.borderColor='rgba(59,130,246,.4)'});
+});
+
+// State
+let curStep=1,selectedSvcs=[],selectedBudget='',selectedTimeline='',selectedSlot=null;
+
+// Service opts
+document.querySelectorAll('.svc-opt').forEach(el=>{
+  el.addEventListener('click',()=>{
+    el.classList.toggle('selected');
+    const v=el.dataset.val;
+    if(selectedSvcs.includes(v))selectedSvcs=selectedSvcs.filter(x=>x!==v);
+    else selectedSvcs.push(v);
+  });
+});
+
+// Budget opts
+document.querySelectorAll('.b-opt').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.b-opt').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedBudget=el.dataset.val;
+    document.getElementById('budgetDisplay').textContent=el.textContent;
+  });
+});
+
+// Timeline opts
+document.querySelectorAll('.tl-opt').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.tl-opt').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedTimeline=el.dataset.val;
+  });
+});
+
+// Time slots
+document.querySelectorAll('.t-slot:not(.taken)').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.t-slot').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedSlot={date:el.dataset.date,time:el.dataset.time};
+    document.getElementById('slotErr').style.display='none';
+  });
+});
+
+// Progress update
+function setStep(n){
+  curStep=n;
+  document.getElementById('stepCount').textContent=`Step ${n} of 3`;
+  ['step1','step2','step3'].forEach((id,i)=>{
+    document.getElementById(id).classList.toggle('active',i+1===n);
+  });
+  [1,2,3].forEach(i=>{
+    const el=document.getElementById(`spStep${i}`);
+    el.classList.remove('active','done');
+    if(i===n)el.classList.add('active');
+    else if(i<n)el.classList.add('done');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Validate step 1
+document.getElementById('next1').addEventListener('click',()=>{
+  if(selectedSvcs.length===0){alert('Please select at least one service.');return}
+  setStep(2);
+});
+
+// Validate step 2
+function validateStep2(){
+  let ok=true;
+  const fields=[['fname','fnameErr',v=>v.length>1],['lname','lnameErr',v=>v.length>1],['email','emailErr',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],['role','roleErr',v=>v!==''],['desc','descErr',v=>v.length>10]];
+  fields.forEach(([id,errId,fn])=>{
+    const el=document.getElementById(id),err=document.getElementById(errId);
+    if(!fn(el.value)){el.classList.add('error');err.classList.add('show');ok=false}
+    else{el.classList.remove('error');err.classList.remove('show')}
+  });
+  return ok;
+}
+document.getElementById('next2').addEventListener('click',()=>{if(validateStep2())setStep(3)});
+document.getElementById('back2').addEventListener('click',()=>setStep(1));
+document.getElementById('back3').addEventListener('click',()=>setStep(2));
+
+// Submit
+document.getElementById('submitBtn').addEventListener('click',()=>{
+  if(!selectedSlot){document.getElementById('slotErr').style.display='block';return}
+  const btn=document.getElementById('submitBtn');
+  btn.textContent='Booking...';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('formBody').style.display='none';
+    document.querySelector('.step-progress').style.display='none';
+    const succ=document.getElementById('successScreen');
+    succ.classList.add('show');
+    const name=document.getElementById('fname').value+' '+document.getElementById('lname').value;
+    const email=document.getElementById('email').value;
+    document.getElementById('bookingDetail').innerHTML=`
+      <div class="sd-row"><span>Name</span><span>${name}</span></div>
+      <div class="sd-row"><span>Email</span><span>${email}</span></div>
+      <div class="sd-row"><span>Date</span><span>${selectedSlot.date}</span></div>
+      <div class="sd-row"><span>Time</span><span>${selectedSlot.time} IST</span></div>
+      <div class="sd-row"><span>Duration</span><span>30 Minutes</span></div>
+      <div class="sd-row"><span>Services</span><span>${selectedSvcs.join(', ')}</span></div>
+    `;
+  },1600);
+});
+
+// Live validation on blur
+['fname','lname','email','role','desc'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('blur',()=>{if(el.classList.contains('error'))validateStep2()});
+});
+</script>
+</body>
+</html>
